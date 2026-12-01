@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#191863"/>
+<stop offset="50%" stop-color="#411F83"/>
+<stop offset="100%" stop-color="#773783"/>
+</linearGradient></defs>
+<rect width="1200" height="800" fill="url(#g)"/>
+<rect x="80" y="80" width="1040" height="640" fill="none" stroke="#FBEC14" stroke-width="2" stroke-dasharray="12 8" opacity="0.5"/>
+<text x="600" y="400" text-anchor="middle" fill="#F7F5F2" font-family="Georgia, serif" font-size="36" opacity="0.9">REPLACE IMAGE</text>
+<text x="600" y="450" text-anchor="middle" fill="#FBEC14" font-family="sans-serif" font-size="18">GALLERY 1</text>
+</svg>

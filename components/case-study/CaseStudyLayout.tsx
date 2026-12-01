@@ -1,0 +1,108 @@
+import Link from "next/link";
+import type { CaseStudy } from "@/content/types";
+import { CASE_STUDY_VISIBLE_NAV } from "@/content/types";
+import { ContentBlocks } from "@/components/case-study/ContentBlocks";
+import { PlaceholderFrame } from "@/components/ui/PlaceholderFrame";
+import { VideoFeature } from "@/components/media/VideoFeature";
+import { PdfViewer } from "@/components/media/PdfViewer";
+import { ImageGallery } from "@/components/media/ImageGallery";
+import { WorkExperienceList } from "@/components/work/WorkExperienceList";
+import { ArrowLeft } from "lucide-react";
+
+const roleTitle = "My role and responsibilities";
+
+export function CaseStudyLayout({ project }: { project: CaseStudy }) {
+  const experienceIds = project.relatedTimelineIds ?? [];
+  const navItems = CASE_STUDY_VISIBLE_NAV.filter(
+    (item) => item.key !== "experience" || experienceIds.length > 0,
+  );
+
+  return (
+    <article className="min-h-screen bg-surface">
+      <div className="gradient-cosmic px-5 pb-16 pt-28 md:px-8">
+        <div className="mx-auto max-w-6xl">
+          <Link
+            href="/#work"
+            className="inline-flex items-center gap-2 text-sm text-surface/80 hover:text-gold"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            Selected work
+          </Link>
+          <p className="mt-8 font-display text-6xl text-gold md:text-8xl">{project.index}</p>
+          <h1 className="mt-4 font-display text-4xl text-surface md:text-6xl">{project.title}</h1>
+          <p className="mt-6 max-w-2xl text-lg text-surface/75">{project.excerpt}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.categories.map((c) => (
+              <span key={c} className="text-xs uppercase tracking-wider text-mauve">
+                {c}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto grid max-w-6xl gap-16 px-5 py-16 md:grid-cols-12 md:px-8">
+        <aside className="hidden md:col-span-3 md:block">
+          <nav className="sticky top-28 space-y-2" aria-label="Case study sections">
+            {navItems.map((s) => (
+              <a
+                key={s.key}
+                href={`#${s.key}`}
+                className="block text-xs font-semibold uppercase tracking-wide text-mauve hover:text-royal"
+              >
+                {s.title}
+              </a>
+            ))}
+          </nav>
+        </aside>
+
+        <div className="md:col-span-9">
+          <PlaceholderFrame
+            src={project.cover.src}
+            alt={project.cover.alt}
+            aspect="wide"
+            label={project.cover.placeholder ? "Cover — replace asset" : undefined}
+            className="mb-16"
+          />
+
+          {project.metrics && project.metrics.length > 0 && (
+            <dl className="mb-16 grid gap-6 sm:grid-cols-3">
+              {project.metrics
+                .filter((m) => m.verified)
+                .map((m) => (
+                  <div key={m.label} className="border border-royal/15 p-6">
+                    <dt className="text-xs uppercase tracking-widest text-mauve">{m.label}</dt>
+                    <dd className="mt-2 font-display text-3xl text-royal">{m.value}</dd>
+                  </div>
+                ))}
+            </dl>
+          )}
+
+          <section id="role" className="mb-14 scroll-mt-28">
+            <h2 className="font-display text-2xl text-royal">{roleTitle}</h2>
+            <div className="mt-4">
+              <ContentBlocks blocks={project.narrative.role} />
+            </div>
+          </section>
+
+          <WorkExperienceList timelineIds={experienceIds} />
+
+          {project.media?.video && (
+            <VideoFeature
+              src={project.media.video.src}
+              poster={project.media.video.poster}
+              title="Film / motion"
+              placeholder={project.media.video.placeholder}
+            />
+          )}
+
+          {project.media?.pdf && (
+            <PdfViewer src={project.media.pdf.src} label={project.media.pdf.label} />
+          )}
+
+          {project.media?.gallery && <ImageGallery items={project.media.gallery} />}
+        </div>
+      </div>
+    </article>
+  );
+}

@@ -2,6 +2,18 @@ import type { CaseStudy } from "./types";
 
 const ph = (label: string) => ({ type: "placeholder" as const, label });
 
+const assets = {
+  kareertrek: "/images/assets/kareertrek",
+  turiya: "/images/assets/turiya",
+  purplePower:
+    "/images/assets/campaignsimpactcmoprahladkakkarpurplepowerandkar",
+  harvestmoon: "/images/assets/harvestmoon",
+  dilchahata: "/images/assets/dilchahata",
+  copywriting: "/images/assets/copywriting",
+} as const;
+
+const img = (src: string, alt: string) => ({ src, alt });
+
 export const projects: CaseStudy[] = [
   {
     slug: "kareer-trek",
@@ -18,11 +30,10 @@ export const projects: CaseStudy[] = [
     ],
     excerpt:
       "End-to-end brand voice, identity, and content architecture for a student-centric career platform — including podcast hosting and a campus ambassador programme built from scratch.",
-    cover: {
-      src: "/images/placeholders/kareer-trek.svg",
-      alt: "Kareer Trek project — replace with key visual",
-      placeholder: true,
-    },
+    cover: img(
+      `${assets.kareertrek}/1000461309.jpg`,
+      "KareerTrek × Marketscope — brand and content",
+    ),
     narrative: {
       context: [
         {
@@ -82,22 +93,23 @@ export const projects: CaseStudy[] = [
     },
     media: {
       pdf: { src: "/resume.pdf", label: "Résumé reference (replace with pitch deck when available)" },
+      video: {
+        src: `${assets.kareertrek}/1000461349.mp4`,
+        poster: `${assets.kareertrek}/1000461308.jpg`,
+      },
       gallery: [
-        {
-          src: "/images/placeholders/gallery-1.svg",
-          alt: "Campaign visual placeholder 1",
-          placeholder: true,
-        },
-        {
-          src: "/images/placeholders/gallery-2.svg",
-          alt: "Campaign visual placeholder 2",
-          placeholder: true,
-        },
-        {
-          src: "/images/placeholders/gallery-3.svg",
-          alt: "Campaign visual placeholder 3",
-          placeholder: true,
-        },
+        img(`${assets.kareertrek}/1000461277.jpg`, "KareerTrek brand identity"),
+        img(`${assets.kareertrek}/1000461278.jpg`, "KareerTrek content and campus programme"),
+        img(`${assets.kareertrek}/1000461279.jpg`, "KareerTrek brand voice"),
+        img(`${assets.kareertrek}/1000461280.jpg`, "KareerTrek digital content"),
+        img(`${assets.kareertrek}/1000461281.jpg`, "KareerTrek marketing"),
+        img(`${assets.kareertrek}/1000461282.jpg`, "KareerTrek campus outreach"),
+        img(`${assets.kareertrek}/1000461283.jpg`, "KareerTrek student engagement"),
+        img(`${assets.kareertrek}/1000461284.jpg`, "KareerTrek podcast production"),
+        img(`${assets.kareertrek}/1000461285.jpg`, "KareerTrek ambassador programme"),
+        img(`${assets.kareertrek}/1000461286.jpg`, "KareerTrek brand assets"),
+        img(`${assets.kareertrek}/1000461287.jpg`, "KareerTrek communications"),
+        img(`${assets.kareertrek}/1000461308.jpg`, "KareerTrek podcast hosting"),
       ],
     },
     metrics: [
@@ -118,11 +130,10 @@ export const projects: CaseStudy[] = [
     ],
     excerpt:
       "A conscious lifestyle brand focused on tarot and healing — brand storytelling, visual communication, and space for film and campaign assets.",
-    cover: {
-      src: "/images/placeholders/turiya.svg",
-      alt: "House of Turiya — replace with brand key visual",
-      placeholder: true,
-    },
+    cover: img(
+      `${assets.turiya}/1000461274.jpg`,
+      "The House of Turiya — conscious lifestyle brand",
+    ),
     narrative: {
       context: [
         {
@@ -170,21 +181,24 @@ export const projects: CaseStudy[] = [
     },
     media: {
       video: {
-        src: "",
-        poster: "/images/placeholders/turiya-video-poster.svg",
-        placeholder: true,
+        src: `${assets.turiya}/1000461298.mp4`,
+        poster: `${assets.turiya}/1000461300.jpg`,
       },
       gallery: [
-        {
-          src: "/images/placeholders/turiya-g1.svg",
-          alt: "Moodboard placeholder",
-          placeholder: true,
-        },
-        {
-          src: "/images/placeholders/turiya-g2.svg",
-          alt: "Brand asset placeholder",
-          placeholder: true,
-        },
+        img(`${assets.turiya}/1000461266.jpg`, "Turiya brand storytelling"),
+        img(`${assets.turiya}/1000461267.jpg`, "Turiya visual communication"),
+        img(`${assets.turiya}/1000461268.jpg`, "Turiya tarot and healing"),
+        img(`${assets.turiya}/1000461269.jpg`, "Turiya brand philosophy"),
+        img(`${assets.turiya}/1000461270.jpg`, "Turiya creative direction"),
+        img(`${assets.turiya}/1000461271.jpg`, "Turiya moodboard"),
+        img(`${assets.turiya}/1000461272.jpg`, "Turiya brand assets"),
+        img(`${assets.turiya}/1000461273.jpg`, "Turiya lifestyle imagery"),
+        img(`${assets.turiya}/1000461275.jpg`, "Turiya intentional living"),
+        img(`${assets.turiya}/1000461301.jpg`, "Turiya campaign visual"),
+        img(`${assets.turiya}/1000461302.jpg`, "Turiya brand expression"),
+        img(`${assets.turiya}/1000461303.jpg`, "Turiya visual language"),
+        img(`${assets.turiya}/1000461304.jpg`, "Turiya experiential touchpoints"),
+        img(`${assets.turiya}/1000461307.jpg`, "Turiya conscious lifestyle"),
       ],
     },
   },
@@ -192,7 +206,7 @@ export const projects: CaseStudy[] = [
     slug: "advertising-campaigns",
     index: "03",
     relatedTimelineIds: ["yesu-can", "the-jurni", "rajasthan-studio", "healing-power"],
-    title: "Advertising, Campaigns & Copywriting",
+    title: "Content, Advertising, Campaigns & Copywriting",
     categories: [
       "Campaign Ideation",
       "Copywriting",
@@ -202,11 +216,10 @@ export const projects: CaseStudy[] = [
     ],
     excerpt:
       "Modular campaign work including women's day advocacy, local brand identity, and festival-led experiential ideas.",
-    cover: {
-      src: "/images/placeholders/campaigns.svg",
-      alt: "Campaigns collage placeholder",
-      placeholder: true,
-    },
+    cover: img(
+      `${assets.purplePower}/1000461297.jpg`,
+      "Purple for Power — Women's Day campaign",
+    ),
     narrative: {
       context: [
         {
@@ -265,16 +278,32 @@ export const projects: CaseStudy[] = [
     },
     media: {
       gallery: [
-        {
-          src: "/images/placeholders/camp-1.svg",
-          alt: "Print ad placeholder",
-          placeholder: true,
-        },
-        {
-          src: "/images/placeholders/camp-2.svg",
-          alt: "Campaign visual placeholder",
-          placeholder: true,
-        },
+        img(`${assets.purplePower}/1000461254.jpg`, "Purple for Power — gender equity"),
+        img(`${assets.purplePower}/1000461256.jpg`, "Purple for Power — Women's Day"),
+        img(`${assets.purplePower}/1000461276.jpg`, "Purple for Power — awareness initiative"),
+        img(`${assets.purplePower}/1000461292.jpg`, "Purple for Power — campaign visual"),
+        img(`${assets.purplePower}/1000461293.jpg`, "Purple for Power — on-ground"),
+        img(`${assets.purplePower}/1000461294.jpg`, "Purple for Power — social creative"),
+        img(`${assets.purplePower}/1000461295.jpg`, "Purple for Power — advocacy"),
+        img(`${assets.purplePower}/1000461296.jpg`, "Purple for Power — print"),
+        img(`${assets.purplePower}/1000461297.jpg`, "Purple for Power — key visual"),
+        img(`${assets.purplePower}/1000461305.jpg`, "Purple for Power — campaign asset"),
+        img(`${assets.purplePower}/1000461306.jpg`, "Purple for Power — creative"),
+        img(`${assets.harvestmoon}/1000461311.jpg`, "The Harvest Moon — Jibhi bakery identity"),
+        img(`${assets.harvestmoon}/1000461312.jpg`, "The Harvest Moon — brand identity"),
+        img(`${assets.harvestmoon}/1000461313.jpg`, "The Harvest Moon — marketing visuals"),
+        img(`${assets.dilchahata}/1000461288.jpg`, "Dil Chahata — campaign"),
+        img(`${assets.dilchahata}/1000461289.jpg`, "Dil Chahata — creative"),
+        img(`${assets.copywriting}/1000461314.jpg`, "Copywriting — campaign copy"),
+        img(`${assets.copywriting}/1000461315.jpg`, "Copywriting — print ad"),
+        img(`${assets.copywriting}/1000461316.jpg`, "Copywriting — social copy"),
+        img(`${assets.copywriting}/1000461317.jpg`, "Copywriting — brand voice"),
+        img(`${assets.copywriting}/1000461318.jpg`, "Copywriting — campaign ideation"),
+        img(`${assets.copywriting}/1000461319.jpg`, "Copywriting — messaging"),
+        img(`${assets.copywriting}/1000461320.jpg`, "Copywriting — long-form"),
+        img(`${assets.copywriting}/1000461321.jpg`, "Copywriting — creative"),
+        img(`${assets.copywriting}/1000461322.jpg`, "Copywriting — headline"),
+        img(`${assets.copywriting}/1000461323.jpg`, "Copywriting — execution"),
       ],
     },
   },

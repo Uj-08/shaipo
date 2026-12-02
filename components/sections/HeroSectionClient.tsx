@@ -13,17 +13,14 @@ function HeroPortrait({ className = "" }: { className?: string }) {
     <div className={className}>
       <ScrollParallax yRange={[40, -20]}>
         <ImageReveal
-          src="/images/placeholders/portrait.svg"
-          alt="Editorial portrait placeholder"
+          src="/images/assets/headshots/1000461328.jpg"
+          alt="Shairee Sinha — editorial portrait"
           aspectClass="aspect-[3/4] w-full max-h-[min(85vh,720px)]"
           sizes="(max-width: 1024px) 90vw, 40vw"
           className="rounded-sm shadow-[12px_12px_0_0_rgba(251,236,20,0.25)] ring-1 ring-gold/30"
           priority
         />
       </ScrollParallax>
-      <p className="mt-3 text-center text-[10px] uppercase tracking-widest text-surface/50 lg:text-left">
-        Portrait placeholder
-      </p>
     </div>
   );
 }

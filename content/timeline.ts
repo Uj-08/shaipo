@@ -31,7 +31,10 @@ export const timeline: TimelineEntry[] = [
     highlight:
       "Owned brand voice, podcast hosting, and campus ambassador programme from the ground up.",
     kind: "work",
-    image: journeyImg("kareer-trek"),
+    image: {
+      src: "/images/assets/kareertrek/1000461277.jpg",
+      alt: "KareerTrek × Marketscope",
+    },
   },
   {
     id: "yesu-can",

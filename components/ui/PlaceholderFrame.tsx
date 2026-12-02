@@ -26,7 +26,7 @@ export function PlaceholderFrame({
       <div
         className={`relative w-full ${aspectClass[aspect]} bg-surface-muted ring-1 ring-royal/10`}
       >
-        <Image src={src} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+        <Image src={src} alt={alt} fill className="object-scale-down" sizes="(max-width: 768px) 100vw, 50vw" />
       </div>
       {label && (
         <figcaption className="mt-2 font-sans text-xs uppercase tracking-wider text-mauve">

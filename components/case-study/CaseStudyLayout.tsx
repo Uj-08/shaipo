@@ -78,12 +78,12 @@ export function CaseStudyLayout({ project }: { project: CaseStudy }) {
             </dl>
           )}
 
-          <section id="role" className="mb-14 scroll-mt-28">
+          {/* <section id="role" className="mb-14 scroll-mt-28">
             <h2 className="font-display text-2xl text-royal">{roleTitle}</h2>
             <div className="mt-4">
               <ContentBlocks blocks={project.narrative.role} />
             </div>
-          </section>
+          </section> */}
 
           <WorkExperienceList timelineIds={experienceIds} />
 

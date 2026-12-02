@@ -37,8 +37,17 @@ All copy lives in `content/`:
 
 ### Replace assets
 
-- **Portrait / campaign images**: `public/images/` (update paths in `content/projects.ts`).
-- **Turiya video**: set `media.video.src` to a file in `public/` (e.g. `/videos/turiya.mp4`).
+Category folders live under [`public/images/assets/`](public/images/assets/) (served as `/images/assets/...`). Examples:
+
+| Folder | Case study / use |
+|--------|------------------|
+| `headshots/` | Hero portrait (`HeroSectionClient`) and `ogImage` in `content/site.ts` |
+| `kareertrek/` | KareerTrek project + journey tile |
+| `turiya/` | House of Turiya (JPGs + MP4 in same folder) |
+| `campaignsimpactcmoprahladkakkarpurplepowerandkar/`, `harvestmoon/`, `dilchahata/`, `copywriting/` | Advertising campaigns gallery |
+
+Wire paths in [`content/projects.ts`](content/projects.ts). For video, set `media.video.src` and `poster` to files in those folders (no separate `/videos/` path required).
+
 - **Pitch deck**: set `media.pdf.src` on a project.
 - **Résumé**: replace [`public/resume.pdf`](public/resume.pdf).
 

@@ -18,7 +18,7 @@ export const site = {
   ],
   profileTitle: "Brand Communication and Strategy · Creative Content",
   profileSummary:
-    "A multidisciplinary brand and creative professional who combines storytelling, strategic thinking, and hands-on execution to develop brand identities, conceptualise campaigns, manage stakeholders, and deliver engaging digital and on-ground experiences.",
+    "I am a multidisciplinary brand and creative professional who combines storytelling, strategic thinking, and hands-on execution to develop brand identities, conceptualise campaigns, manage stakeholders, and deliver engaging digital and on-ground experiences.",
   themes: [
     "Strategic thinking",
     "Brand conceptualisation",
@@ -52,11 +52,11 @@ export const site = {
     linkedin: "",
     linkedinLabel: "LinkedIn — add your URL in content/site.ts",
     location: "Delhi / Noida, India",
-    availability: "Open to brand, strategy, and client-facing roles (placeholder)",
-    headline: "Got a brand worth feeling?",
+    availability: "Open to brand, strategy, and client-facing roles",
+    headline: "Have an idea? Lets talk!",
   },
   resumePath: "/resume.pdf",
-  ogImage: "/images/og-placeholder.svg",
+  ogImage: "/images/assets/headshots/1000461326.jpg",
 } as const;
 
 export const sections = [

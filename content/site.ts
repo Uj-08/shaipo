@@ -57,6 +57,24 @@ export const site = {
   },
   resumePath: "/resume.pdf",
   ogImage: "/images/assets/headshots/1000461326.jpg",
+  heroHeadshots: [
+    {
+      src: "/images/assets/headshots/1000461326.jpg",
+      alt: "Shairee Sinha — editorial portrait",
+    },
+    {
+      src: "/images/assets/headshots/1000461328.jpg",
+      alt: "Shairee Sinha — on stage with microphone",
+    },
+    {
+      src: "/images/assets/headshots/1000461254.jpg",
+      alt: "Shairee Sinha with performers — cultural event",
+    },
+    {
+      src: "/images/assets/headshots/1000461256.jpg",
+      alt: "Shairee Sinha with friends — candid",
+    },
+  ],
 } as const;
 
 export const sections = [

@@ -3,23 +3,16 @@
 import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { StatStrip } from "@/components/ui/StatStrip";
-import { ImageReveal } from "@/components/ui/ImageReveal";
 import { ScrollParallax } from "@/components/motion/ScrollParallax";
 import { Stagger, StaggerItem } from "@/components/ui/Stagger";
+import { HeroHeadshotCarousel } from "@/components/hero/HeroHeadshotCarousel";
 import { ChevronDown, Download } from "lucide-react";
 
-function HeroPortrait({ className = "" }: { className?: string }) {
+function HeroCarouselColumn({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
       <ScrollParallax yRange={[40, -20]}>
-        <ImageReveal
-          src="/images/assets/headshots/1000461328.jpg"
-          alt="Shairee Sinha — editorial portrait"
-          aspectClass="aspect-[3/4] w-full max-h-[min(85vh,720px)]"
-          sizes="(max-width: 1024px) 90vw, 40vw"
-          className="rounded-sm shadow-[12px_12px_0_0_rgba(251,236,20,0.25)] ring-1 ring-gold/30"
-          priority
-        />
+        <HeroHeadshotCarousel headshots={site.heroHeadshots} />
       </ScrollParallax>
     </div>
   );
@@ -45,8 +38,7 @@ export function HeroSectionClient() {
               </StaggerItem>
             </Stagger>
 
-            {/* Mobile: portrait early for visual fold */}
-            <HeroPortrait className="mt-8 lg:hidden" />
+            <HeroCarouselColumn className="mt-8 lg:hidden" />
 
             <p className="mt-6 max-w-2xl text-sm uppercase tracking-[0.15em] text-surface/70 lg:mt-6">
               {site.credentialsLine}
@@ -71,7 +63,7 @@ export function HeroSectionClient() {
             </div>
           </div>
 
-          <HeroPortrait className="hidden lg:col-span-5 lg:block lg:sticky lg:top-28" />
+          <HeroCarouselColumn className="hidden lg:col-span-5 lg:block lg:sticky lg:top-28" />
         </div>
       </div>
       <a

@@ -118,7 +118,8 @@ export function HeroHeadshotCarousel({ headshots, className }: Props) {
       <div
         id={`${carouselId}-panel`}
         className={cn(
-          "group/panel relative aspect-[3/4] w-full max-h-[min(85vh,720px)] overflow-hidden rounded-sm",
+          "group/panel relative aspect-[4/5] w-full max-h-[min(50vh,400px)] overflow-hidden rounded-sm",
+          "lg:aspect-[3/4] lg:max-h-[min(85vh,720px)]",
           "shadow-[12px_12px_0_0_rgba(251,236,20,0.25)] ring-1 ring-gold/30",
         )}
       >

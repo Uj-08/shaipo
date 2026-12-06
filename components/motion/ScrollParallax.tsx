@@ -8,9 +8,15 @@ type Props = {
   children: React.ReactNode;
   className?: string;
   yRange?: [number, number];
+  disabled?: boolean;
 };
 
-export function ScrollParallax({ children, className, yRange = [32, -24] }: Props) {
+export function ScrollParallax({
+  children,
+  className,
+  yRange = [32, -24],
+  disabled,
+}: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -19,7 +25,7 @@ export function ScrollParallax({ children, className, yRange = [32, -24] }: Prop
   });
   const y = useTransform(scrollYProgress, [0, 1], yRange);
 
-  if (reduced) {
+  if (reduced || disabled) {
     return <div className={className}>{children}</div>;
   }
 

@@ -118,8 +118,12 @@ export function HeroHeadshotCarousel({ headshots, className }: Props) {
       <div
         id={`${carouselId}-panel`}
         className={cn(
-          "group/panel relative aspect-[4/5] w-full max-h-[min(50vh,400px)] overflow-hidden rounded-sm",
-          "lg:aspect-[3/4] lg:max-h-[min(85vh,720px)]",
+          "group/panel relative mx-auto h-auto w-full overflow-hidden rounded-sm aspect-[3/4]",
+          /* ~80% of prior hero portrait sizing */
+          "max-w-[min(100%,20.8rem)] max-h-[min(57.6dvh,calc((100dvh-10rem)*0.8))]",
+          "sm:max-w-[25.6rem] sm:max-h-[min(59.2dvh,calc((100dvh-9rem)*0.8))]",
+          "md:max-w-[28.8rem]",
+          "lg:w-4/5 lg:max-w-[80%] lg:max-h-[calc((100dvh-7rem)*0.8)] lg:ml-auto",
           "shadow-[12px_12px_0_0_rgba(251,236,20,0.25)] ring-1 ring-gold/30",
         )}
       >
@@ -129,7 +133,7 @@ export function HeroHeadshotCarousel({ headshots, className }: Props) {
             alt={headshots[0].alt}
             fill
             className="object-cover"
-            sizes="(max-width: 1024px) 90vw, 40vw"
+            sizes="(max-width: 1024px) 92vw, 50vw"
             priority
           />
         ) : (
@@ -195,7 +199,7 @@ export function HeroHeadshotCarousel({ headshots, className }: Props) {
               aria-label={`Headshot ${i + 1} of ${count}`}
               onClick={() => goTo(i)}
               className={cn(
-                "size-2.5 rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+                "size-2 rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:size-2.5",
                 i === index ? "bg-gold" : "bg-surface/40 hover:bg-surface/60",
               )}
             />

@@ -41,7 +41,7 @@ Category folders live under [`public/images/assets/`](public/images/assets/) (se
 
 | Folder | Case study / use |
 |--------|------------------|
-| `headshots/` | Hero carousel (`site.heroHeadshots` in `content/site.ts`) and `ogImage` |
+| `headshots/` | Hero carousel (`site.heroHeadshots` in `content/site.ts`) and `ogImage` — add or remove files here and update the `heroHeadshots` list to match (paths are not auto-discovered) |
 | `kareertrek/` | KareerTrek project + journey tile |
 | `turiya/` | House of Turiya (JPGs + MP4 in same folder) |
 | `campaignsimpactcmoprahladkakkarpurplepowerandkar/`, `harvestmoon/`, `dilchahata/`, `copywriting/` | Advertising campaigns gallery |

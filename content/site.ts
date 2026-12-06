@@ -59,20 +59,28 @@ export const site = {
   ogImage: "/images/assets/headshots/1000461326.jpg",
   heroHeadshots: [
     {
-      src: "/images/assets/headshots/1000461326.jpg",
-      alt: "Shairee Sinha — editorial portrait",
-    },
-    {
       src: "/images/assets/headshots/1000461328.jpg",
       alt: "Shairee Sinha — on stage with microphone",
     },
     {
-      src: "/images/assets/headshots/1000461254.jpg",
-      alt: "Shairee Sinha with performers — cultural event",
+      src: "/images/assets/headshots/1000463938.jpg",
+      alt: "Shairee Sinha — editorial portrait",
     },
     {
-      src: "/images/assets/headshots/1000461256.jpg",
-      alt: "Shairee Sinha with friends — candid",
+      src: "/images/assets/headshots/1000463939.jpg",
+      alt: "Shairee Sinha — candid portrait",
+    },
+    {
+      src: "/images/assets/headshots/1000463941.jpg",
+      alt: "Shairee Sinha — event portrait",
+    },
+    {
+      src: "/images/assets/headshots/1000461326.jpg",
+      alt: "Shairee Sinha — editorial portrait",
+    },
+    {
+      src: "/images/assets/headshots/1000463942.jpg",
+      alt: "Shairee Sinha — cultural event",
     },
   ],
 } as const;

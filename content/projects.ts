@@ -44,9 +44,6 @@ export const projects: CaseStudy[] = [
       challenge: [
         ph("Add the core communication challenge once documented — placeholder"),
       ],
-      insight: [
-        ph("Add audience research insights — placeholder"),
-      ],
       approach: [
         {
           type: "prose",
@@ -92,7 +89,6 @@ export const projects: CaseStudy[] = [
       ],
     },
     media: {
-      pdf: { src: "/resume.pdf", label: "Résumé reference (replace with pitch deck when available)" },
       video: {
         src: `${assets.kareertrek}/1000461349.mp4`,
         poster: `${assets.kareertrek}/1000461308.jpg`,
@@ -143,9 +139,6 @@ export const projects: CaseStudy[] = [
       ],
       challenge: [
         ph("Add brand philosophy tension / market challenge — placeholder"),
-      ],
-      insight: [
-        ph("Add audience insight for wellness / spirituality space — placeholder"),
       ],
       approach: [
         {
@@ -229,9 +222,6 @@ export const projects: CaseStudy[] = [
       ],
       challenge: [
         ph("Per-campaign challenges — expand when assets arrive"),
-      ],
-      insight: [
-        ph("Audience insights per campaign — placeholder"),
       ],
       approach: [
         {

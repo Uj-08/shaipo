@@ -27,8 +27,6 @@ All copy lives in `content/`:
 | [`content/site.ts`](content/site.ts) | Name, hero, contact, skills, LinkedIn URL |
 | [`content/projects.ts`](content/projects.ts) | Case studies (add/remove projects here) |
 | [`content/timeline.ts`](content/timeline.ts) | Journey timeline + Beyond highlights |
-| [`content/journal.ts`](content/journal.ts) | Thinking / editorial stubs |
-
 ### Add a project
 
 1. Copy a `CaseStudy` object in `content/projects.ts`.
@@ -48,7 +46,6 @@ Category folders live under [`public/images/assets/`](public/images/assets/) (se
 
 Wire paths in [`content/projects.ts`](content/projects.ts). For video, set `media.video.src` and `poster` to files in those folders (no separate `/videos/` path required).
 
-- **Pitch deck**: set `media.pdf.src` on a project.
 - **Résumé**: replace [`public/resume.pdf`](public/resume.pdf).
 
 ### LinkedIn

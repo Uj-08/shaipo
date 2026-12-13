@@ -4,7 +4,6 @@ import { CASE_STUDY_VISIBLE_NAV } from "@/content/types";
 import { ContentBlocks } from "@/components/case-study/ContentBlocks";
 import { PlaceholderFrame } from "@/components/ui/PlaceholderFrame";
 import { VideoFeature } from "@/components/media/VideoFeature";
-import { PdfViewer } from "@/components/media/PdfViewer";
 import { ImageGallery } from "@/components/media/ImageGallery";
 import { WorkExperienceList } from "@/components/work/WorkExperienceList";
 import { ArrowLeft } from "lucide-react";
@@ -94,10 +93,6 @@ export function CaseStudyLayout({ project }: { project: CaseStudy }) {
               title="Film / motion"
               placeholder={project.media.video.placeholder}
             />
-          )}
-
-          {project.media?.pdf && (
-            <PdfViewer src={project.media.pdf.src} label={project.media.pdf.label} />
           )}
 
           {project.media?.gallery && <ImageGallery items={project.media.gallery} />}

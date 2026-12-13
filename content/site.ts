@@ -99,7 +99,6 @@ export const sections = [
   { id: "work", nav: "Work", label: "The work so far", intro: "Brand strategy, conscious storytelling, campaigns, and cultural leadership — four stories, each with a full case study." },
   { id: "journey", nav: "Journey", label: "Where I've worked" },
   { id: "beyond", nav: "Beyond", label: "Beyond the classroom", intro: "Culture, performance, and leadership that shape how I read people and brands." },
-  { id: "thinking", nav: "Thinking", label: "The thinking", intro: "Perspectives on brand culture, psychology, and authenticity — more soon." },
   { id: "contact", nav: "Contact", label: "Let's talk" },
 ] as const;
 

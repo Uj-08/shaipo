@@ -42,10 +42,9 @@ export type CaseStudy = {
   categories: string[];
   excerpt: string;
   cover: { src: string; alt: string; placeholder?: boolean };
-  narrative: Record<CaseStudySection, ContentBlock[]>;
+  narrative: Partial<Record<CaseStudySection, ContentBlock[]>>;
   media?: {
     video?: { src: string; poster?: string; placeholder?: boolean };
-    pdf?: { src: string; label: string };
     gallery?: { src: string; alt: string; placeholder?: boolean }[];
   };
   metrics?: { label: string; value: string; verified: boolean }[];
@@ -61,15 +60,6 @@ export type TimelineEntry = {
   highlight?: string;
   image?: { src: string; alt: string; placeholder?: boolean };
   kind: "work" | "education" | "achievement";
-};
-
-export type JournalArticle = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  body: ContentBlock[];
-  placeholder?: boolean;
 };
 
 export type BeyondItem = {

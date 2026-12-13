@@ -7,7 +7,6 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { WorkIndexSection } from "@/components/sections/WorkIndexSection";
 import { JourneySection } from "@/components/sections/JourneySection";
 import { BeyondSection } from "@/components/sections/BeyondSection";
-import { JournalTeaserSection } from "@/components/sections/JournalTeaserSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export function HomePage() {
@@ -26,7 +25,6 @@ export function HomePage() {
         <WorkIndexSection />
         <JourneySection />
         <BeyondSection />
-        <JournalTeaserSection />
         <ContactSection />
       </main>
     </>

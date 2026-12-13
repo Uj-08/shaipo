@@ -12,6 +12,7 @@ export function ImageGallery({ items }: { items: Item[] }) {
           alt={item.alt}
           label={item.placeholder ? "Replace asset" : undefined}
           aspect="wide"
+          className={items.length === 1 ? "md:col-span-2" : undefined}
         />
       ))}
     </div>

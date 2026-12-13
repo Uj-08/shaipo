@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { TimelineEntry } from "@/content/types";
 import { ImageReveal } from "@/components/ui/ImageReveal";
-import { ScrollParallax } from "@/components/motion/ScrollParallax";
 
 export function JourneyCard({
   entry,
@@ -33,15 +32,13 @@ export function JourneyCard({
         </div>
       )}
       {entry.image && variant === "work" && (
-        <div className="md:col-span-4">
-          <ScrollParallax yRange={[24, -16]}>
-            <ImageReveal
-              src={entry.image.src}
-              alt={entry.image.alt}
-              aspectClass="aspect-[4/3] md:aspect-square md:h-full min-h-[200px]"
-              sizes="(max-width: 768px) 100vw, 25vw"
-            />
-          </ScrollParallax>
+        <div className="relative overflow-clip md:col-span-4">
+          <ImageReveal
+            src={entry.image.src}
+            alt={entry.image.alt}
+            aspectClass="aspect-[4/3] md:absolute md:inset-0 md:aspect-auto"
+            sizes="(max-width: 768px) 100vw, 25vw"
+          />
         </div>
       )}
       <div
@@ -60,7 +57,7 @@ export function JourneyCard({
               <p className="mt-4 text-base leading-relaxed text-obsidian/85">{entry.highlight}</p>
             )}
             {entry.bullets.length > 0 && (
-              <ul className="mt-5 space-y-2 border-l border-gold/70 pl-4 text-sm leading-relaxed text-obsidian/75">
+              <ul className="mt-5 space-y-2 border-l-4 border-gold pl-5 text-sm leading-relaxed text-obsidian/75">
                 {entry.bullets.map((b) => (
                   <li key={b}>{b}</li>
                 ))}

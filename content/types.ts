@@ -50,6 +50,7 @@ export type CaseStudy = {
       placeholder?: boolean;
       placement?: "metrics";
     }[];
+    slides?: { src: string; alt: string }[];
     gallery?: { src: string; alt: string; placeholder?: boolean }[];
   };
   metrics?: { label: string; value: string; verified: boolean }[];

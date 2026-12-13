@@ -5,6 +5,7 @@ import { ContentBlocks } from "@/components/case-study/ContentBlocks";
 import { PlaceholderFrame } from "@/components/ui/PlaceholderFrame";
 import { VideoFeature } from "@/components/media/VideoFeature";
 import { ImageGallery } from "@/components/media/ImageGallery";
+import { DeckCarousel } from "@/components/media/DeckCarousel";
 import { WorkExperienceList } from "@/components/work/WorkExperienceList";
 import { ArrowLeft } from "lucide-react";
 
@@ -111,6 +112,10 @@ export function CaseStudyLayout({ project }: { project: CaseStudy }) {
                 placeholder={video.placeholder}
               />
             ))}
+
+          {project.media?.slides && project.media.slides.length > 0 && (
+            <DeckCarousel slides={project.media.slides} />
+          )}
 
           {project.media?.gallery && <ImageGallery items={project.media.gallery} />}
         </div>

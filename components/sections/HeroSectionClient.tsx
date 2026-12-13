@@ -25,16 +25,30 @@ function useMinLg() {
 
 function HeroCarouselColumn({ className = "" }: { className?: string }) {
   const isLg = useMinLg();
-  const carousel = <HeroHeadshotCarousel headshots={site.heroHeadshots} />;
+  const carousel = (
+    <HeroHeadshotCarousel
+      headshots={site.heroHeadshots}
+      className="lg:flex lg:h-full lg:min-h-0 lg:flex-col"
+    />
+  );
 
   return (
     <div className={className}>
-      <div className="relative lg:rounded-sm lg:p-1">
+      <div className="relative lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:rounded-sm lg:p-1">
         <div
           className="pointer-events-none absolute -inset-4 hidden rounded-sm bg-[radial-gradient(ellipse_at_center,rgba(251,236,20,0.08)_0%,transparent_70%)] lg:block"
           aria-hidden
         />
-        {isLg ? <ScrollParallax yRange={[40, -20]}>{carousel}</ScrollParallax> : carousel}
+        {isLg ? (
+          <ScrollParallax
+            className="h-full min-h-0 [&>*]:h-full [&>*]:min-h-0"
+            yRange={[40, -20]}
+          >
+            {carousel}
+          </ScrollParallax>
+        ) : (
+          carousel
+        )}
       </div>
     </div>
   );
@@ -92,7 +106,7 @@ export function HeroSectionClient() {
             </StaggerItem>
           </Stagger>
 
-          <HeroCarouselColumn className="order-2 mx-auto w-full sm:max-w-[25.6rem] md:max-w-[28.8rem] lg:order-none lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:w-full lg:max-w-none lg:sticky lg:top-28 lg:self-start" />
+          <HeroCarouselColumn className="order-2 mx-auto w-full sm:max-w-[25.6rem] md:max-w-[28.8rem] lg:order-none lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:h-full lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch" />
 
           <HeroBodyBlock className="order-3 lg:col-span-6 lg:row-start-2" />
         </div>

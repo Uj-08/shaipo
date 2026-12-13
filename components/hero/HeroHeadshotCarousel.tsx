@@ -123,7 +123,7 @@ export function HeroHeadshotCarousel({ headshots, className }: Props) {
           "max-w-[min(100%,20.8rem)] max-h-[min(57.6dvh,calc((100dvh-10rem)*0.8))]",
           "sm:max-w-[25.6rem] sm:max-h-[min(59.2dvh,calc((100dvh-9rem)*0.8))]",
           "md:max-w-[28.8rem]",
-          "lg:w-4/5 lg:max-w-[80%] lg:max-h-[calc((100dvh-7rem)*0.8)] lg:ml-auto",
+          "lg:ml-0 lg:aspect-auto lg:h-auto lg:max-h-none lg:w-full lg:max-w-none lg:min-h-0 lg:flex-1",
           "shadow-[12px_12px_0_0_rgba(251,236,20,0.25)] ring-1 ring-gold/30",
         )}
       >
@@ -184,7 +184,7 @@ export function HeroHeadshotCarousel({ headshots, className }: Props) {
 
       {showControls && (
         <div
-          className="mt-4 flex justify-center gap-2"
+          className="mt-4 flex shrink-0 justify-center gap-2"
           role="tablist"
           aria-label="Choose headshot"
         >

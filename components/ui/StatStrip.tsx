@@ -17,16 +17,16 @@ export function StatStrip({
   return (
     <Stagger
       className={cn(
-        "grid grid-cols-2 md:grid-cols-4",
-        compact ? "gap-3 lg:gap-6" : "gap-4 md:gap-6",
+        "grid",
+        compact ? "grid-cols-4 gap-2 sm:gap-3" : "grid-cols-2 gap-4 md:grid-cols-4 md:gap-6",
       )}
     >
       {stats.map((s) => (
-        <StaggerItem key={s.label}>
+        <StaggerItem key={s.label} className="h-full min-w-0">
           <div
             className={cn(
-              "rounded-sm border",
-              compact ? "p-4 lg:p-6" : "p-5 md:p-6",
+              "flex h-full min-w-0 flex-col rounded-sm border",
+              compact ? "p-3 lg:p-4" : "p-5 md:p-6",
               dark
                 ? "border-gold/25 bg-white/5"
                 : "border-royal/15 bg-surface grain-light",
@@ -35,17 +35,29 @@ export function StatStrip({
             <p
               className={cn(
                 "font-display",
-                compact ? "text-3xl lg:text-4xl xl:text-5xl" : "text-4xl md:text-5xl",
+                compact ? "text-2xl sm:text-3xl lg:text-4xl" : "text-4xl md:text-5xl",
                 dark ? "text-gold" : "text-royal",
               )}
             >
               {s.value}
             </p>
-            <p className={`mt-2 text-sm font-semibold ${dark ? "text-surface" : "text-obsidian"}`}>
+            <p
+              className={cn(
+                "mt-2 text-pretty font-semibold",
+                compact ? "break-words text-xs sm:text-sm" : "text-sm",
+                dark ? "text-surface" : "text-obsidian",
+              )}
+            >
               {s.label}
             </p>
             {s.detail && (
-              <p className={`mt-1 text-xs ${dark ? "text-surface/60" : "text-obsidian/55"}`}>
+              <p
+                className={cn(
+                  "mt-1 text-pretty text-xs",
+                  compact && "break-words",
+                  dark ? "text-surface/60" : "text-obsidian/55",
+                )}
+              >
                 {s.detail}
               </p>
             )}

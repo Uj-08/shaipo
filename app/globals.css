@@ -69,3 +69,95 @@
     );
   }
 }
+
+.player-frame:fullscreen {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-obsidian);
+}
+
+.player-frame:fullscreen .player-stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.player-frame:fullscreen video {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.player-seek {
+  --slider-track-size: 0.25rem;
+  --slider-thumb-size: 0.875rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  --slider-fill-color: var(--color-gold);
+  --slider-thumb-color: var(--slider-fill-color);
+  --slider-direction: to right;
+  --attr-min: 0;
+  --attr-max: 1;
+  --control-value: 0;
+  --slider-progress: calc(
+    (var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%
+  );
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.player-seek:dir(rtl) {
+  --slider-direction: to left;
+}
+
+.player-seek::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+.player-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 0;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+.player-seek::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+.player-seek::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+.player-seek::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 0;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}

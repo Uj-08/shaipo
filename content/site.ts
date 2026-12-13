@@ -98,7 +98,7 @@ export const sections = [
   { id: "about", nav: "About", label: "About" },
   { id: "work", nav: "Work", label: "The work so far", intro: "Brand strategy, conscious storytelling, campaigns, and cultural leadership — four stories, each with a full case study." },
   { id: "journey", nav: "Journey", label: "Where I've worked" },
-  { id: "beyond", nav: "Beyond", label: "Beyond the classroom", intro: "Culture, performance, and leadership that shape how I read people and brands." },
+  { id: "beyond", nav: "Beyond", label: "Beyond the Brief", intro: "Culture, performance, and leadership that shape how I read people and brands." },
   { id: "contact", nav: "Contact", label: "Let's talk" },
 ] as const;
 
@@ -110,7 +110,6 @@ export const sectionCopy = {
     title: "The work so far",
   },
   journey: {
-    workTitle: "Where I've worked",
     learningTitle: "Still learning, always leading",
   },
   leadershipChips: [

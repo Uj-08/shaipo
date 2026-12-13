@@ -47,25 +47,49 @@ export function JourneyCard({
       <div
         className={`flex flex-col justify-center p-6 md:p-8 ${entry.image ? "md:col-span-8" : "md:col-span-12"}`}
       >
-        <p className="font-display text-2xl text-mauve md:text-3xl">{entry.period}</p>
-        <h3 className="mt-2 font-display text-2xl text-royal md:text-3xl">{entry.org}</h3>
-        <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-obsidian/60">
-          {entry.title}
-        </p>
-        {entry.highlight && (
-          <p className="mt-4 text-base leading-relaxed text-obsidian/85">{entry.highlight}</p>
-        )}
-        {entry.bullets.length > 0 && (
-          <details className="mt-4 group">
-            <summary className="cursor-pointer text-sm font-semibold text-royal hover:text-mauve">
-              More detail
-            </summary>
-            <ul className="mt-3 list-disc space-y-2 pl-4 text-sm text-obsidian/75">
-              {entry.bullets.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          </details>
+        {variant === "work" ? (
+          <>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mauve">
+              {entry.period}
+            </p>
+            <h3 className="mt-2 font-display text-2xl text-royal md:text-3xl">{entry.org}</h3>
+            <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-obsidian/60">
+              {entry.title}
+            </p>
+            {entry.highlight && (
+              <p className="mt-4 text-base leading-relaxed text-obsidian/85">{entry.highlight}</p>
+            )}
+            {entry.bullets.length > 0 && (
+              <ul className="mt-5 space-y-2 border-l border-gold/70 pl-4 text-sm leading-relaxed text-obsidian/75">
+                {entry.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            )}
+          </>
+        ) : (
+          <>
+            <p className="font-display text-2xl text-mauve md:text-3xl">{entry.period}</p>
+            <h3 className="mt-2 font-display text-2xl text-royal md:text-3xl">{entry.org}</h3>
+            <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-obsidian/60">
+              {entry.title}
+            </p>
+            {entry.highlight && (
+              <p className="mt-4 text-base leading-relaxed text-obsidian/85">{entry.highlight}</p>
+            )}
+            {entry.bullets.length > 0 && (
+              <details className="mt-4">
+                <summary className="cursor-pointer text-sm font-semibold text-royal hover:text-mauve">
+                  More detail
+                </summary>
+                <ul className="mt-3 list-disc space-y-2 pl-4 text-sm text-obsidian/75">
+                  {entry.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </>
         )}
       </div>
     </article>

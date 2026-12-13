@@ -36,8 +36,26 @@ export const timeline: TimelineEntry[] = [
       "Owned brand voice, podcast hosting, and campus ambassador programme from the ground up.",
     kind: "work",
     image: {
-      src: "/images/assets/kareertrek/1000461277.jpg",
+      src: "/images/assets/kareertrek/1000461308.jpg",
       alt: "KareerTrek × Marketscope",
+    },
+  },
+  {
+    id: "house-of-turiya",
+    period: "In development",
+    title: "Brand identity, storytelling, and creative direction",
+    org: "The House of Turiya",
+    bullets: [
+      "Shaping brand identity, storytelling, and creative direction for a conscious lifestyle brand.",
+      "Building the brand story first: philosophy, visual language, and experiential touchpoints.",
+      "Developing brand philosophy and narrative around tarot, healing, and intentional living.",
+      "Directing visual communication, including the advertising film.",
+    ],
+    highlight: "Developing a conscious lifestyle brand focused on tarot and healing.",
+    kind: "work",
+    image: {
+      src: "/images/assets/turiya/1000461307.jpg",
+      alt: "The House of Turiya",
     },
   },
   {

@@ -101,7 +101,9 @@ export function SiteHeader() {
           aria-label="Mobile navigation"
         >
           <ul className="flex flex-col gap-6">
-            {sections.map((c) => (
+            {sections
+              .filter((c) => c.id !== "journey")
+              .map((c) => (
               <li key={c.id}>
                 <Link
                   href={`/#${c.id}`}

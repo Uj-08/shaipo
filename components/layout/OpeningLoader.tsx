@@ -94,8 +94,12 @@ export function OpeningLoader({ onDone }: { onDone: () => void }) {
   const [flying, setFlying] = useState(false);
 
   useEffect(() => {
-    if (reduced === null) return;
-    if (reduced) {
+    // This hook's state stays null after SSR, so waiting on it never starts the intro.
+    const prefersReduced =
+      reduced === null
+        ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        : reduced;
+    if (prefersReduced) {
       onDoneRef.current();
       setMounted(false);
       return;

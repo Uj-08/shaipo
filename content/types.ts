@@ -32,7 +32,6 @@ export const CASE_STUDY_SECTIONS: {
 
 export const CASE_STUDY_VISIBLE_NAV = [
   { key: "role" as const, title: "My role and responsibilities" },
-  { key: "experience" as const, title: "Where I've worked" },
 ];
 
 export type CaseStudy = {
@@ -44,7 +43,13 @@ export type CaseStudy = {
   cover: { src: string; alt: string; placeholder?: boolean };
   narrative: Partial<Record<CaseStudySection, ContentBlock[]>>;
   media?: {
-    video?: { src: string; poster?: string; placeholder?: boolean };
+    videos?: {
+      src: string;
+      poster?: string;
+      title: string;
+      placeholder?: boolean;
+      placement?: "metrics";
+    }[];
     gallery?: { src: string; alt: string; placeholder?: boolean }[];
   };
   metrics?: { label: string; value: string; verified: boolean }[];

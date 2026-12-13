@@ -12,9 +12,7 @@ const roleTitle = "My role and responsibilities";
 
 export function CaseStudyLayout({ project }: { project: CaseStudy }) {
   const experienceIds = project.relatedTimelineIds ?? [];
-  const navItems = CASE_STUDY_VISIBLE_NAV.filter(
-    (item) => item.key !== "experience" || experienceIds.length > 0,
-  );
+  const navItems = CASE_STUDY_VISIBLE_NAV;
 
   return (
     <article className="min-h-screen bg-surface">
@@ -64,17 +62,33 @@ export function CaseStudyLayout({ project }: { project: CaseStudy }) {
             className="mb-16"
           />
 
-          {project.metrics && project.metrics.length > 0 && (
-            <dl className="mb-16 grid gap-6 sm:grid-cols-3">
-              {project.metrics
-                .filter((m) => m.verified)
-                .map((m) => (
-                  <div key={m.label} className="border border-royal/15 p-6">
-                    <dt className="text-xs uppercase tracking-widest text-mauve">{m.label}</dt>
-                    <dd className="mt-2 font-display text-3xl text-royal">{m.value}</dd>
-                  </div>
+          {((project.metrics && project.metrics.some((m) => m.verified)) ||
+            project.media?.videos?.some((v) => v.placement === "metrics")) && (
+            <div className="mb-16 space-y-6">
+              {project.metrics && project.metrics.some((m) => m.verified) && (
+                <dl className="grid gap-6 sm:grid-cols-3">
+                  {project.metrics
+                    .filter((m) => m.verified)
+                    .map((m) => (
+                      <div key={m.label} className="border border-royal/15 p-6">
+                        <dt className="text-xs uppercase tracking-widest text-mauve">{m.label}</dt>
+                        <dd className="mt-2 font-display text-3xl text-royal">{m.value}</dd>
+                      </div>
+                    ))}
+                </dl>
+              )}
+              {project.media?.videos
+                ?.filter((v) => v.placement === "metrics")
+                .map((video) => (
+                  <VideoFeature
+                    key={video.src}
+                    src={video.src}
+                    poster={video.poster}
+                    title={video.title}
+                    placeholder={video.placeholder}
+                  />
                 ))}
-            </dl>
+            </div>
           )}
 
           {/* <section id="role" className="mb-14 scroll-mt-28">
@@ -86,14 +100,17 @@ export function CaseStudyLayout({ project }: { project: CaseStudy }) {
 
           <WorkExperienceList timelineIds={experienceIds} />
 
-          {project.media?.video && (
-            <VideoFeature
-              src={project.media.video.src}
-              poster={project.media.video.poster}
-              title="Film / motion"
-              placeholder={project.media.video.placeholder}
-            />
-          )}
+          {project.media?.videos
+            ?.filter((v) => v.placement !== "metrics")
+            .map((video) => (
+              <VideoFeature
+                key={video.src}
+                src={video.src}
+                poster={video.poster}
+                title={video.title}
+                placeholder={video.placeholder}
+              />
+            ))}
 
           {project.media?.gallery && <ImageGallery items={project.media.gallery} />}
         </div>

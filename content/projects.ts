@@ -89,23 +89,31 @@ export const projects: CaseStudy[] = [
       ],
     },
     media: {
-      video: {
-        src: `${assets.kareertrek}/1000461349.mp4`,
-        poster: `${assets.kareertrek}/1000461308.jpg`,
-      },
+      videos: [
+        {
+          src: `${assets.kareertrek}/1000461349.mp4`,
+          poster: `${assets.kareertrek}/1000461308.jpg`,
+          title: "Podcast",
+          placement: "metrics",
+        },
+        {
+          src: `${assets.kareertrek}/cropped.mov`,
+          title: "Film / motion",
+        },
+      ],
       gallery: [
-        img(`${assets.kareertrek}/1000461277.jpg`, "KareerTrek brand identity"),
-        img(`${assets.kareertrek}/1000461278.jpg`, "KareerTrek content and campus programme"),
-        img(`${assets.kareertrek}/1000461279.jpg`, "KareerTrek brand voice"),
-        img(`${assets.kareertrek}/1000461280.jpg`, "KareerTrek digital content"),
         img(`${assets.kareertrek}/1000461281.jpg`, "KareerTrek marketing"),
         img(`${assets.kareertrek}/1000461282.jpg`, "KareerTrek campus outreach"),
-        img(`${assets.kareertrek}/1000461283.jpg`, "KareerTrek student engagement"),
-        img(`${assets.kareertrek}/1000461284.jpg`, "KareerTrek podcast production"),
-        img(`${assets.kareertrek}/1000461285.jpg`, "KareerTrek ambassador programme"),
-        img(`${assets.kareertrek}/1000461286.jpg`, "KareerTrek brand assets"),
         img(`${assets.kareertrek}/1000461287.jpg`, "KareerTrek communications"),
-        img(`${assets.kareertrek}/1000461308.jpg`, "KareerTrek podcast hosting"),
+        img(`${assets.kareertrek}/1000461286.jpg`, "KareerTrek brand assets"),
+        img(`${assets.kareertrek}/1000461280.jpg`, "KareerTrek digital content"),
+        img(`${assets.kareertrek}/1000461285.jpg`, "KareerTrek ambassador programme"),
+        img(`${assets.kareertrek}/1000461284.jpg`, "KareerTrek podcast production"),
+        img(`${assets.kareertrek}/1000461278.jpg`, "KareerTrek content and campus programme"),
+        img(`${assets.kareertrek}/1000461277.jpg`, "KareerTrek brand identity"),
+        img(`${assets.kareertrek}/1000461279.jpg`, "KareerTrek brand voice"),
+        img(`${assets.kareertrek}/1000461283.jpg`, "KareerTrek student engagement"),
+        // img(`${assets.kareertrek}/1000461308.jpg`, "KareerTrek podcast hosting"),
       ],
     },
     metrics: [
@@ -115,7 +123,7 @@ export const projects: CaseStudy[] = [
   {
     slug: "house-of-turiya",
     index: "02",
-    relatedTimelineIds: [],
+    relatedTimelineIds: ["house-of-turiya"],
     title: "The House of Turiya",
     categories: [
       "Brand Storytelling",
@@ -127,7 +135,7 @@ export const projects: CaseStudy[] = [
     excerpt:
       "A conscious lifestyle brand focused on tarot and healing — brand storytelling, visual communication, and space for film and campaign assets.",
     cover: img(
-      `${assets.turiya}/1000461274.jpg`,
+      `${assets.turiya}/1000461307.jpg`,
       "The House of Turiya — conscious lifestyle brand",
     ),
     narrative: {
@@ -173,17 +181,20 @@ export const projects: CaseStudy[] = [
       ],
     },
     media: {
-      video: {
-        src: `${assets.turiya}/1000461298.mp4`,
-        poster: `${assets.turiya}/1000461300.jpg`,
-      },
+      videos: [
+        {
+          src: `${assets.turiya}/1000461298.mp4`,
+          poster: `${assets.turiya}/1000461300.jpg`,
+          title: "Film / motion",
+        },
+      ],
       gallery: [
         img(`${assets.turiya}/1000461266.jpg`, "Turiya brand storytelling"),
+        img(`${assets.turiya}/1000461271.jpg`, "Turiya moodboard"),
         img(`${assets.turiya}/1000461267.jpg`, "Turiya visual communication"),
         img(`${assets.turiya}/1000461268.jpg`, "Turiya tarot and healing"),
         img(`${assets.turiya}/1000461269.jpg`, "Turiya brand philosophy"),
         img(`${assets.turiya}/1000461270.jpg`, "Turiya creative direction"),
-        img(`${assets.turiya}/1000461271.jpg`, "Turiya moodboard"),
         img(`${assets.turiya}/1000461272.jpg`, "Turiya brand assets"),
         img(`${assets.turiya}/1000461273.jpg`, "Turiya lifestyle imagery"),
         img(`${assets.turiya}/1000461275.jpg`, "Turiya intentional living"),
@@ -191,7 +202,7 @@ export const projects: CaseStudy[] = [
         img(`${assets.turiya}/1000461302.jpg`, "Turiya brand expression"),
         img(`${assets.turiya}/1000461303.jpg`, "Turiya visual language"),
         img(`${assets.turiya}/1000461304.jpg`, "Turiya experiential touchpoints"),
-        img(`${assets.turiya}/1000461307.jpg`, "Turiya conscious lifestyle"),
+        img(`${assets.turiya}/1000461274.jpg`, "Turiya conscious lifestyle"),
       ],
     },
   },

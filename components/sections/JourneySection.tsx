@@ -15,16 +15,22 @@ export function JourneySection() {
           intro="Education, discipline, and leadership beyond the job description."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-sm border border-gold/40 bg-cosmic p-8 text-surface md:col-span-1">
-            <p className="font-display text-5xl text-gold">96%</p>
-            <p className="mt-2 font-semibold">Class 12</p>
-            <p className="text-sm text-surface/70">The Millennium School, Noida</p>
-          </div>
-          <div className="rounded-sm border border-gold/40 bg-royal p-8 text-surface">
-            <p className="font-display text-5xl text-gold">9.6</p>
-            <p className="mt-2 font-semibold">Class 10 CGPA</p>
-            <p className="text-sm text-surface/70">The Millennium School, Noida</p>
-          </div>
+          <article className="grain-light rounded-sm border border-royal/15 bg-surface p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mauve">Class 12</p>
+            <p className="mt-3 font-display text-6xl text-royal">96%</p>
+            <p className="mt-4 border-t border-gold/50 pt-4 text-sm text-obsidian/65">
+              The Millennium School, Noida
+            </p>
+          </article>
+          <article className="grain-light rounded-sm border border-royal/15 bg-surface p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mauve">
+              Class 10 CGPA
+            </p>
+            <p className="mt-3 font-display text-6xl text-royal">9.6</p>
+            <p className="mt-4 border-t border-gold/50 pt-4 text-sm text-obsidian/65">
+              The Millennium School, Noida
+            </p>
+          </article>
         </div>
         <Stagger className="mt-8 space-y-6">
           {education.map((entry) => (

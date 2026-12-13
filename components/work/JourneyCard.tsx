@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { TimelineEntry } from "@/content/types";
 import { ImageReveal } from "@/components/ui/ImageReveal";
 import { ScrollParallax } from "@/components/motion/ScrollParallax";
@@ -17,7 +18,21 @@ export function JourneyCard({
           : "border-royal/10 bg-surface grain-light"
       }`}
     >
-      {entry.image && (
+      {entry.image && variant === "education" && (
+        <div className="flex items-center justify-center bg-surface px-6 py-8 md:col-span-4 md:px-8">
+          <div className="relative h-28 w-full max-w-56">
+            <Image
+              src={entry.image.src}
+              alt={entry.image.alt}
+              fill
+              sizes="224px"
+              unoptimized={entry.image.src.endsWith(".svg")}
+              className="object-contain"
+            />
+          </div>
+        </div>
+      )}
+      {entry.image && variant === "work" && (
         <div className="md:col-span-4">
           <ScrollParallax yRange={[24, -16]}>
             <ImageReveal

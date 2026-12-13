@@ -15,7 +15,11 @@ export const timeline: TimelineEntry[] = [
     bullets: ["Pursuing advanced study in advertising and brand communication."],
     highlight: "Deepening craft in advertising, brand communication, and strategic storytelling.",
     kind: "education",
-    image: journeyImg("aaft-ma"),
+    image: {
+      src: "/images/journey/aaft-university.webp",
+      alt: "AAFT University logo",
+      placeholder: false,
+    },
   },
   {
     id: "kareer-trek",
@@ -112,7 +116,11 @@ export const timeline: TimelineEntry[] = [
     bullets: [],
     highlight: "Literature, criticism, and narrative craft at the core of my strategic voice.",
     kind: "education",
-    image: journeyImg("hindu-english"),
+    image: {
+      src: "/images/journey/hindu-college.svg",
+      alt: "Hindu College logo",
+      placeholder: false,
+    },
   },
   {
     id: "ibtida-ad",
@@ -148,7 +156,11 @@ export const timeline: TimelineEntry[] = [
     bullets: ["Class 12: 96%", "Class 10: 9.6 CGPA"],
     highlight: "Class 12: 96% · Class 10: 9.6 CGPA",
     kind: "education",
-    image: journeyImg("millennium-school"),
+    image: {
+      src: "/images/journey/millennium-school.png",
+      alt: "The Millennium School logo",
+      placeholder: false,
+    },
   },
 ];
 

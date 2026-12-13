@@ -37,13 +37,19 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "fixed left-0 right-0 top-0 z-50 transition-colors duration-300",
-        solid ? "bg-cosmic/95 shadow-sm backdrop-blur-md" : "bg-transparent",
-      )}
-    >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
+    <header className="fixed left-0 right-0 top-0 z-50">
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-10 transition-colors duration-300",
+          open
+            ? "bg-cosmic"
+            : solid
+              ? "bg-cosmic/95 shadow-sm backdrop-blur-md"
+              : "bg-transparent",
+        )}
+      />
+      <div className="relative z-50 mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
         <Link
           href="/"
           className={cn(
@@ -74,20 +80,20 @@ export function SiteHeader() {
         </nav>
         <button
           type="button"
-          className="text-surface md:hidden"
+          className="inline-flex size-11 items-center justify-center text-surface md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Menu"}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X aria-hidden /> : <Menu aria-hidden />}
-          <span className="sr-only">Menu</span>
         </button>
       </div>
 
       {open && (
         <nav
           id="mobile-nav"
-          className="fixed inset-0 z-40 gradient-cosmic px-6 pb-10 pt-24 md:hidden"
+          className="fixed inset-0 z-40 overflow-y-auto gradient-cosmic px-6 pb-10 pt-24 md:hidden"
           aria-label="Mobile navigation"
         >
           <ul className="flex flex-col gap-6">

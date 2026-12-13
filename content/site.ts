@@ -74,14 +74,14 @@ export const site = {
       src: "/images/assets/headshots/1000463941.jpg",
       alt: "Shairee Sinha — event portrait",
     },
-    {
-      src: "/images/assets/headshots/1000461326.jpg",
-      alt: "Shairee Sinha — editorial portrait",
-    },
-    {
-      src: "/images/assets/headshots/1000463942.jpg",
-      alt: "Shairee Sinha — cultural event",
-    },
+    // {
+    //   src: "/images/assets/headshots/1000461326.jpg",
+    //   alt: "Shairee Sinha — editorial portrait",
+    // },
+    // {
+    //   src: "/images/assets/headshots/1000463942.jpg",
+    //   alt: "Shairee Sinha — cultural event",
+    // },
     {
       src: "/images/assets/headshots/1000463982.jpg",
       alt: "Shairee Sinha speaking at a panel",

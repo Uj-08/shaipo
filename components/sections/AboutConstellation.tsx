@@ -29,33 +29,75 @@ const iconMap: Record<string, LucideIcon> = {
 const literatureLine =
   "English literature and theatre taught me to find the story; brand strategy teaches me to make people feel it.";
 
-/** Shared 0–100 space; stage aspect must match `VIEWBOX.w / VIEWBOX.h`. */
+/** ViewBox units. The fan is authored in percentages, then mapped onto this frame. */
 const VIEWBOX = { w: 100, h: 52 };
-const FOCUS = { x: 50, y: 29 };
+/** Portrait position as a percentage of the stage. Skills fall below it. */
+const FOCUS_PERCENT = { x: 50, y: 29 };
 const ARC_R = 39;
+/** Outer portrait ring and skill-icon radius, in viewBox units. */
+const RING_R = 13;
+const ICON_R = 3.2;
 
 function arcPoints(count: number) {
   return Array.from({ length: count }, (_, i) => {
     const t = count === 1 ? 0.5 : i / (count - 1);
     const deg = 150 - t * 118;
     const rad = (deg * Math.PI) / 180;
+    const percent = {
+      x: FOCUS_PERCENT.x + ARC_R * Math.cos(rad),
+      y: FOCUS_PERCENT.y + ARC_R * Math.sin(rad),
+    };
     return {
-      x: FOCUS.x + ARC_R * Math.cos(rad),
-      y: FOCUS.y + ARC_R * Math.sin(rad),
+      x: percent.x,
+      y: (percent.y / 100) * VIEWBOX.h,
     };
   });
 }
 
-const orbitSkills = arcPoints(site.skills.length);
+function toPercent(point: { x: number; y: number }) {
+  return {
+    x: (point.x / VIEWBOX.w) * 100,
+    y: (point.y / VIEWBOX.h) * 100,
+  };
+}
 
-function PortraitOrb({ reduced, sizeClass }: { reduced: boolean; sizeClass: string }) {
+function lineEnds(point: { x: number; y: number }) {
+  const dx = point.x - FOCUS.x;
+  const dy = point.y - FOCUS.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const start = RING_R / len;
+  const end = (len - ICON_R) / len;
+  return {
+    x1: FOCUS.x + dx * start,
+    y1: FOCUS.y + dy * start,
+    x2: FOCUS.x + dx * end,
+    y2: FOCUS.y + dy * end,
+  };
+}
+
+const FOCUS = {
+  x: FOCUS_PERCENT.x,
+  y: (FOCUS_PERCENT.y / 100) * VIEWBOX.h,
+};
+const orbitSkills = arcPoints(site.skills.length);
+const focusPercent = toPercent(FOCUS);
+
+function PortraitOrb({
+  reduced,
+  sizeClass,
+  className = "",
+}: {
+  reduced: boolean;
+  sizeClass: string;
+  className?: string;
+}) {
   return (
     <motion.div
       initial={reduced ? false : { opacity: 0, scale: 0.96 }}
       whileInView={reduced ? undefined : { opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45 }}
-      className="relative"
+      className={`relative ${className}`}
     >
       <span className="pointer-events-none absolute -inset-5 rounded-full border border-gold/20" />
       <span className="pointer-events-none absolute -inset-8 rounded-full border border-gold/12" />
@@ -95,22 +137,22 @@ function OrbitSkill({
   const Icon = icon;
   return (
     <motion.div
-      className="absolute z-10 -translate-x-1/2"
+      className="absolute z-10 flex w-[5.5rem] -translate-x-1/2 flex-col items-center"
       style={{ left: `${point.x}%`, top: `${point.y}%` }}
       initial={reduced ? false : staggerItem.hidden}
       whileInView={reduced ? undefined : staggerItem.show}
       viewport={{ once: true }}
       transition={{ delay }}
     >
-      <motion.div
-        className="group -translate-y-1/2"
-        whileHover={reduced ? undefined : { scale: 1.06 }}
-      >
-        <div className="flex size-11 items-center justify-center rounded-full border border-gold/45 bg-surface/95 shadow-sm transition group-hover:border-gold">
+      <div className="-translate-y-1/2">
+        <motion.div
+          className="group flex size-11 items-center justify-center rounded-full border border-gold/45 bg-surface/95 shadow-sm transition group-hover:border-gold"
+          whileHover={reduced ? undefined : { scale: 1.06 }}
+        >
           <Icon className="size-5 text-mauve group-hover:text-royal" aria-hidden />
-        </div>
-      </motion.div>
-      <span className="mx-auto mt-1.5 block w-[5.25rem] text-center text-[10px] font-semibold leading-tight text-surface">
+        </motion.div>
+      </div>
+      <span className="-mt-4 w-full text-center text-[10px] font-semibold leading-tight text-surface">
         {label}
       </span>
     </motion.div>
@@ -130,25 +172,28 @@ function ConstellationField({ reduced }: { reduced: boolean }) {
         className="pointer-events-none absolute inset-0 size-full"
         aria-hidden
       >
-        {orbitSkills.map((p, i) => (
-          <line
-            key={site.skills[i].label}
-            x1={FOCUS.x}
-            y1={FOCUS.y}
-            x2={p.x}
-            y2={p.y}
-            stroke="rgba(251, 236, 20, 0.32)"
-            strokeWidth={0.4}
-            strokeDasharray="1.5 2"
-            vectorEffect="nonScalingStroke"
-          />
-        ))}
+        {orbitSkills.map((p, i) => {
+          const line = lineEnds(p);
+          return (
+            <line
+              key={site.skills[i].label}
+              x1={line.x1}
+              y1={line.y1}
+              x2={line.x2}
+              y2={line.y2}
+              stroke="rgba(251, 236, 20, 0.32)"
+              strokeWidth={0.4}
+              strokeDasharray="1.5 2"
+              vectorEffect="nonScalingStroke"
+            />
+          );
+        })}
         <circle cx={FOCUS.x} cy={FOCUS.y} r={1.4} fill="rgba(251, 236, 20, 0.55)" />
       </svg>
 
       <div
         className="absolute z-20 -translate-x-1/2 -translate-y-1/2"
-        style={{ left: `${FOCUS.x}%`, top: `${FOCUS.y}%` }}
+        style={{ left: `${focusPercent.x}%`, top: `${focusPercent.y}%` }}
       >
         <PortraitOrb reduced={reduced} sizeClass="size-28 md:size-32" />
       </div>
@@ -161,7 +206,7 @@ function ConstellationField({ reduced }: { reduced: boolean }) {
             label={s.label}
             icon={Icon}
             reduced={reduced}
-            point={orbitSkills[i]}
+            point={toPercent(orbitSkills[i])}
             delay={i * 0.05}
           />
         );

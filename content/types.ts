@@ -30,10 +30,6 @@ export const CASE_STUDY_SECTIONS: {
   { key: "outcomes", title: "Outcomes and learnings" },
 ];
 
-export const CASE_STUDY_VISIBLE_NAV = [
-  { key: "role" as const, title: "My role and responsibilities" },
-];
-
 export type CaseStudy = {
   slug: string;
   index: string;
@@ -52,6 +48,8 @@ export type CaseStudy = {
     }[];
     slides?: { src: string; alt: string }[];
     gallery?: { src: string; alt: string; placeholder?: boolean }[];
+    audio?: { src: string; title: string }[];
+    youtube?: { id: string; title: string }[];
   };
   metrics?: { label: string; value: string; verified: boolean }[];
   relatedTimelineIds?: string[];

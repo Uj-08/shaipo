@@ -1,19 +1,55 @@
 import Link from "next/link";
 import type { CaseStudy } from "@/content/types";
-import { CASE_STUDY_VISIBLE_NAV } from "@/content/types";
-import { ContentBlocks } from "@/components/case-study/ContentBlocks";
+import { getTimelineEntriesForProject } from "@/content/timeline";
 import { PlaceholderFrame } from "@/components/ui/PlaceholderFrame";
 import { VideoFeature } from "@/components/media/VideoFeature";
 import { ImageGallery } from "@/components/media/ImageGallery";
 import { DeckCarousel } from "@/components/media/DeckCarousel";
+import { AudioFeature } from "@/components/media/AudioFeature";
+import { YoutubeEmbed } from "@/components/media/YoutubeEmbed";
 import { WorkExperienceList } from "@/components/work/WorkExperienceList";
 import { ArrowLeft } from "lucide-react";
 
-const roleTitle = "My role and responsibilities";
+type NavItem = { id: string; title: string };
+
+function caseStudyNav(project: CaseStudy): NavItem[] {
+  const items: NavItem[] = [];
+  const verified = project.metrics?.filter((m) => m.verified) ?? [];
+  const metricVideos = project.media?.videos?.filter((v) => v.placement === "metrics") ?? [];
+  if (verified.length > 0 || metricVideos.length > 0) {
+    const title =
+      verified.length === 1 && metricVideos.length <= 1
+        ? verified[0].label
+        : metricVideos.length === 1 && verified.length === 0
+          ? metricVideos[0].title
+          : "Results";
+    items.push({ id: "results", title });
+  }
+  if (getTimelineEntriesForProject(project.relatedTimelineIds ?? []).length > 0) {
+    items.push({ id: "experience", title: "My role and responsibilities" });
+  }
+  const films = project.media?.videos?.filter((v) => v.placement !== "metrics") ?? [];
+  if (films.length === 1) items.push({ id: "film", title: films[0].title });
+  else if (films.length > 1) items.push({ id: "film", title: "Film" });
+  if ((project.media?.slides?.length ?? 0) > 0) items.push({ id: "deck", title: "Brand deck" });
+  if ((project.media?.gallery?.length ?? 0) > 0) items.push({ id: "gallery", title: "Gallery" });
+  const audio = project.media?.audio ?? [];
+  if (audio.length === 1) items.push({ id: "radio-ad", title: audio[0].title });
+  else if (audio.length > 1) items.push({ id: "radio-ad", title: "Radio ads" });
+  const youtube = project.media?.youtube ?? [];
+  if (youtube.length === 1) items.push({ id: "video-ad", title: youtube[0].title });
+  else if (youtube.length > 1) items.push({ id: "video-ad", title: "Video ads" });
+  return items;
+}
 
 export function CaseStudyLayout({ project }: { project: CaseStudy }) {
   const experienceIds = project.relatedTimelineIds ?? [];
-  const navItems = CASE_STUDY_VISIBLE_NAV;
+  const audio = project.media?.audio ?? [];
+  const youtube = project.media?.youtube ?? [];
+  const navItems = caseStudyNav(project);
+  const verifiedMetrics = project.metrics?.filter((m) => m.verified) ?? [];
+  const metricVideos = project.media?.videos?.filter((v) => v.placement === "metrics") ?? [];
+  const films = project.media?.videos?.filter((v) => v.placement !== "metrics") ?? [];
 
   return (
     <article className="min-h-screen bg-surface">
@@ -44,8 +80,8 @@ export function CaseStudyLayout({ project }: { project: CaseStudy }) {
           <nav className="sticky top-28 space-y-2" aria-label="Case study sections">
             {navItems.map((s) => (
               <a
-                key={s.key}
-                href={`#${s.key}`}
+                key={s.id}
+                href={`#${s.id}`}
                 className="block text-xs font-semibold uppercase tracking-wide text-mauve hover:text-royal"
               >
                 {s.title}
@@ -63,61 +99,73 @@ export function CaseStudyLayout({ project }: { project: CaseStudy }) {
             className="mb-16"
           />
 
-          {((project.metrics && project.metrics.some((m) => m.verified)) ||
-            project.media?.videos?.some((v) => v.placement === "metrics")) && (
-            <div className="mb-16 space-y-6">
-              {project.metrics && project.metrics.some((m) => m.verified) && (
+          {(verifiedMetrics.length > 0 || metricVideos.length > 0) && (
+            <div id="results" className="mb-16 scroll-mt-28 space-y-6">
+              {verifiedMetrics.length > 0 && (
                 <dl className="grid gap-6 sm:grid-cols-3">
-                  {project.metrics
-                    .filter((m) => m.verified)
-                    .map((m) => (
-                      <div key={m.label} className="border border-royal/15 p-6">
-                        <dt className="text-xs uppercase tracking-widest text-mauve">{m.label}</dt>
-                        <dd className="mt-2 font-display text-3xl text-royal">{m.value}</dd>
-                      </div>
-                    ))}
+                  {verifiedMetrics.map((m) => (
+                    <div key={m.label} className="border border-royal/15 p-6">
+                      <dt className="text-xs uppercase tracking-widest text-mauve">{m.label}</dt>
+                      <dd className="mt-2 font-display text-3xl text-royal">{m.value}</dd>
+                    </div>
+                  ))}
                 </dl>
               )}
-              {project.media?.videos
-                ?.filter((v) => v.placement === "metrics")
-                .map((video) => (
-                  <VideoFeature
-                    key={video.src}
-                    src={video.src}
-                    poster={video.poster}
-                    title={video.title}
-                    placeholder={video.placeholder}
-                  />
-                ))}
+              {metricVideos.map((video) => (
+                <VideoFeature
+                  key={video.src}
+                  src={video.src}
+                  poster={video.poster}
+                  title={video.title}
+                  placeholder={video.placeholder}
+                />
+              ))}
             </div>
           )}
-
-          {/* <section id="role" className="mb-14 scroll-mt-28">
-            <h2 className="font-display text-2xl text-royal">{roleTitle}</h2>
-            <div className="mt-4">
-              <ContentBlocks blocks={project.narrative.role} />
-            </div>
-          </section> */}
 
           <WorkExperienceList timelineIds={experienceIds} />
 
-          {project.media?.videos
-            ?.filter((v) => v.placement !== "metrics")
-            .map((video) => (
-              <VideoFeature
-                key={video.src}
-                src={video.src}
-                poster={video.poster}
-                title={video.title}
-                placeholder={video.placeholder}
-              />
-            ))}
-
-          {project.media?.slides && project.media.slides.length > 0 && (
-            <DeckCarousel slides={project.media.slides} />
+          {films.length > 0 && (
+            <div id="film" className="scroll-mt-28 space-y-6">
+              {films.map((video) => (
+                <VideoFeature
+                  key={video.src}
+                  src={video.src}
+                  poster={video.poster}
+                  title={video.title}
+                  placeholder={video.placeholder}
+                />
+              ))}
+            </div>
           )}
 
-          {project.media?.gallery && <ImageGallery items={project.media.gallery} />}
+          {project.media?.slides && project.media.slides.length > 0 && (
+            <div id="deck" className="scroll-mt-28">
+              <DeckCarousel slides={project.media.slides} />
+            </div>
+          )}
+
+          {project.media?.gallery && project.media.gallery.length > 0 && (
+            <div id="gallery" className="scroll-mt-28">
+              <ImageGallery items={project.media.gallery} />
+            </div>
+          )}
+
+          {audio.length > 0 && (
+            <div id="radio-ad" className="mt-16 scroll-mt-28">
+              {audio.map((clip) => (
+                <AudioFeature key={clip.src} src={clip.src} title={clip.title} />
+              ))}
+            </div>
+          )}
+
+          {youtube.length > 0 && (
+            <div id="video-ad" className="scroll-mt-28">
+              {youtube.map((video) => (
+                <YoutubeEmbed key={video.id} id={video.id} title={video.title} />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </article>

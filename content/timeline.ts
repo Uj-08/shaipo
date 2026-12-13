@@ -54,7 +54,7 @@ export const timeline: TimelineEntry[] = [
     highlight: "Developing a conscious lifestyle brand focused on tarot and healing.",
     kind: "work",
     image: {
-      src: "/images/assets/turiya/1000461307.jpg",
+      src: "/images/assets/turiya/1000461275.jpg",
       alt: "The House of Turiya",
     },
   },

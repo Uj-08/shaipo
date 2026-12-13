@@ -195,6 +195,8 @@ export const projects: CaseStudy[] = [
       gallery: [
         img(`${assets.turiya}/1000461266.jpg`, "Turiya brand storytelling"),
       ],
+      audio: [{ src: "/images/assets/turiya/adsradio/1000466537.mp3", title: "Radio ad" }],
+      youtube: [{ id: "xJ7Cbiiiqu4", title: "Video ad" }],
     },
   },
   {

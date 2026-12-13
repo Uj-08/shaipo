@@ -70,9 +70,16 @@
   }
 }
 
+.player-frame[data-orientation="portrait"] {
+  width: min(100%, calc(min(28rem, 50dvh) * var(--player-ratio)));
+  margin-inline: auto;
+}
+
 .player-frame:fullscreen {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: none;
   background: var(--color-obsidian);
 }
 

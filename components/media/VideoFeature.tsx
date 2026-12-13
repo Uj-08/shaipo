@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 declare module "react" {
   interface VideoHTMLAttributes<T> {
@@ -16,6 +16,15 @@ type Props = {
   title: string;
   placeholder?: boolean;
 };
+
+type Frame = { width: number; height: number };
+
+function readFrame(video: HTMLVideoElement): Frame | null {
+  if (video.videoWidth > 0 && video.videoHeight > 0) {
+    return { width: video.videoWidth, height: video.videoHeight };
+  }
+  return null;
+}
 
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -66,6 +75,7 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
   const [fullscreen, setFullscreen] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [frame, setFrame] = useState<Frame>({ width: 16, height: 9 });
   const [hover, setHover] = useState(false);
 
   useEffect(() => {
@@ -76,7 +86,10 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video && Number.isFinite(video.duration)) setDuration(video.duration);
+    if (!video) return;
+    if (Number.isFinite(video.duration)) setDuration(video.duration);
+    const next = readFrame(video);
+    if (next) setFrame(next);
   }, []);
 
   useEffect(() => {
@@ -147,6 +160,16 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
   }
 
   const showBar = !playing || hover;
+  const portrait = frame.height > frame.width;
+  const playerStyle = {
+    "--player-ratio": String(frame.width / frame.height),
+    ...(portrait && !fullscreen
+      ? {
+          width: "min(100%, calc(min(28rem, 50dvh) * var(--player-ratio)))",
+          marginInline: "auto",
+        }
+      : null),
+  } as CSSProperties;
   const controlBtn =
     "inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center text-surface hover:text-gold [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11";
 
@@ -154,6 +177,8 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
     <figure
       ref={frameRef}
       className="player-frame group overflow-hidden rounded-sm bg-cosmic ring-1 ring-royal/15"
+      data-orientation={portrait ? "portrait" : "landscape"}
+      style={playerStyle}
       tabIndex={0}
       aria-label={title}
       onKeyDown={onKeyDown}
@@ -163,9 +188,8 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
       <div className="player-stage relative" onClick={toggle}>
         <video
           ref={videoRef}
-          className="aspect-video w-full bg-obsidian object-contain"
-          width={1280}
-          height={720}
+          className="w-full bg-obsidian object-contain"
+          style={{ aspectRatio: `${frame.width} / ${frame.height}` }}
           preload="metadata"
           poster={poster}
           playsInline
@@ -176,7 +200,12 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
           }}
           onPause={() => setPlaying(false)}
           onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
-          onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+          onLoadedMetadata={(event) => {
+            const video = event.currentTarget;
+            setDuration(video.duration);
+            const next = readFrame(video);
+            if (next) setFrame(next);
+          }}
         >
           <source src={src} />
         </video>

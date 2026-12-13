@@ -12,7 +12,6 @@ const navItems = sections.filter((s) => ["about", "work", "journey", "contact"].
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
-  const [lockupHidden, setLockupHidden] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -37,18 +36,6 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const hide = () => setLockupHidden(true);
-    const show = () => setLockupHidden(false);
-    if (document.documentElement.dataset.introLockup === "hidden") hide();
-    window.addEventListener("intro-lockup-hide", hide);
-    window.addEventListener("intro-lockup-show", show);
-    return () => {
-      window.removeEventListener("intro-lockup-hide", hide);
-      window.removeEventListener("intro-lockup-show", show);
-    };
-  }, []);
-
   return (
     <header className="fixed left-0 right-0 top-0 z-50">
       <div
@@ -67,11 +54,7 @@ export function SiteHeader() {
         <Link
           id="site-lockup"
           href="/"
-          className={cn(
-            "flex items-center gap-3",
-            lockupHidden && "invisible",
-            solid ? "text-surface" : "text-surface",
-          )}
+          className={cn("flex items-center gap-3", solid ? "text-surface" : "text-surface")}
           aria-label="Home"
         >
           <span data-tile className="inline-flex">

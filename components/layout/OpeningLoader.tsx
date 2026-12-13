@@ -13,12 +13,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 function hideHeaderLockup() {
   document.documentElement.dataset.introLockup = "hidden";
-  window.dispatchEvent(new Event("intro-lockup-hide"));
 }
 
 function showHeaderLockup() {
   document.documentElement.removeAttribute("data-intro-lockup");
-  window.dispatchEvent(new Event("intro-lockup-show"));
 }
 
 /** Where the scaled lockup must translate so its tile lands on the header tile. */
@@ -65,11 +63,10 @@ function Lockup({
       animate={{ x: pose.x, y: pose.y, scale: pose.scale }}
       transition={instant ? { duration: 0 } : { duration: FLY_MS / 1000, ease }}
     >
-      <motion.span data-tile className="inline-flex" layout>
+      <span data-tile className="inline-flex">
         <Monogram className="text-gold" />
-      </motion.span>
+      </span>
       <motion.span
-        layout
         animate={{ opacity: pose.nameOpacity }}
         transition={instant ? { duration: 0 } : { duration: FLY_MS / 1000, ease }}
         className={
@@ -97,6 +94,7 @@ export function OpeningLoader({ onDone }: { onDone: () => void }) {
   const [flying, setFlying] = useState(false);
 
   useEffect(() => {
+    if (reduced === null) return;
     if (reduced) {
       onDoneRef.current();
       setMounted(false);
@@ -130,11 +128,22 @@ export function OpeningLoader({ onDone }: { onDone: () => void }) {
     setPose(target);
     setBackdrop(0);
     onDoneRef.current();
+
+    const onResize = () => {
+      const nextWrap = lockupRef.current;
+      const next = nextWrap ? measureFlight(nextWrap) : null;
+      if (next) setPose(next);
+    };
+    window.addEventListener("resize", onResize);
+
     const done = window.setTimeout(() => {
       showHeaderLockup();
       setMounted(false);
     }, FLY_MS);
-    return () => window.clearTimeout(done);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.clearTimeout(done);
+    };
   }, [flying]);
 
   if (reduced || !mounted) return null;

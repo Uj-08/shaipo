@@ -25,6 +25,10 @@
     }
   }
 
+  html[data-intro-lockup="hidden"] #site-lockup {
+    visibility: hidden;
+  }
+
   body {
     @apply bg-surface text-obsidian font-sans antialiased overflow-x-hidden;
   }

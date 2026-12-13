@@ -59,7 +59,9 @@ export function SiteHeader() {
           aria-label="Home"
         >
           <Monogram className="text-gold" />
-          <span className="hidden font-display text-sm tracking-wide sm:inline">{site.name}</span>
+          <span className="hidden translate-y-[0.18em] font-signature text-2xl leading-none text-surface sm:inline-block">
+            {site.name}
+          </span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
           {navItems.map((c) => (

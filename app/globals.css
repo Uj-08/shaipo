@@ -11,6 +11,7 @@
   --font-display: var(--font-bodoni), ui-serif, Georgia, serif;
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-accent: var(--font-italiana), ui-serif, Georgia, serif;
+  --font-signature: var(--font-great-vibes), cursive;
 }
 
 @layer base {
@@ -30,6 +31,10 @@
 
   .font-accent {
     font-family: var(--font-italiana), ui-serif, Georgia, serif;
+  }
+
+  .font-signature {
+    font-family: var(--font-great-vibes), cursive;
   }
 
   ::selection {

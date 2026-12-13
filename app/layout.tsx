@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, DM_Sans, Italiana } from "next/font/google";
+import { Bodoni_Moda, DM_Sans, Great_Vibes, Italiana } from "next/font/google";
 import { defaultMetadata } from "@/lib/seo";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -25,6 +25,13 @@ const italiana = Italiana({
   display: "swap",
 });
 
+const greatVibes = Great_Vibes({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-great-vibes",
+  display: "swap",
+});
+
 export const metadata: Metadata = defaultMetadata;
 
 export default function RootLayout({
@@ -35,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bodoni.variable} ${dmSans.variable} ${italiana.variable} h-full`}
+      className={`${bodoni.variable} ${dmSans.variable} ${italiana.variable} ${greatVibes.variable} h-full`}
     >
       <body className="min-h-full">
         <a

@@ -185,7 +185,18 @@ function ConstellationField({ reduced }: { reduced: boolean }) {
               strokeWidth={0.4}
               strokeDasharray="1.5 2"
               vectorEffect="nonScalingStroke"
-            />
+            >
+              {!reduced && (
+                <animate
+                  attributeName="stroke-dashoffset"
+                  from="0"
+                  to="-3.5"
+                  dur="2.4s"
+                  begin={`${i * 0.15}s`}
+                  repeatCount="indefinite"
+                />
+              )}
+            </line>
           );
         })}
         <circle cx={FOCUS.x} cy={FOCUS.y} r={1.4} fill="rgba(251, 236, 20, 0.55)" />

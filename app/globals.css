@@ -70,6 +70,27 @@
   }
 }
 
+dialog.gallery-lightbox[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overscroll-behavior: contain;
+  background: var(--color-cosmic);
+  color: var(--color-surface);
+}
+
+dialog.gallery-lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--color-obsidian) 78%, transparent);
+}
+
 .player-frame[data-orientation="portrait"] {
   width: min(100%, calc(min(28rem, 50dvh) * var(--player-ratio)));
   margin-inline: auto;

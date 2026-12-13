@@ -174,34 +174,37 @@ export const beyondHighlights = [
   {
     title: "Cracovia Danza Festival",
     location: "Poland",
-    image: "/images/journey/cracovia.svg",
+    image: "/images/assets/campaignsimpactcmoprahladkakkarpurplepowerandkar/1000461254.jpg",
+    alt: "Dancers in traditional dress on an outdoor stage.",
     narrative:
       "Represented India at the Cracovia Danza Festival, organised by Ballet Cracovia Danza — international cultural representation that deepens my sensitivity to narrative, performance, and audience experience.",
   },
   {
     title: "Mountain Echoes Literary Festival",
     location: "Bhutan",
-    image: "/images/journey/mountain-echoes.svg",
+    image: "/images/assets/campaignsimpactcmoprahladkakkarpurplepowerandkar/1000461256.jpg",
+    alt: "Shairee Sinha with a group on a cultural visit.",
     narrative:
       "Served as Cultural Ambassador at Mountain Echoes — literary and cultural exchange that informs how I read audiences, identity, and storytelling across borders.",
   },
   {
     title: "Consilium Model United Nations",
     location: "2016–17",
-    image: "/images/journey/mun.svg",
+    image: "/images/assets/headshots/1000461328.jpg",
+    alt: "Shairee Sinha speaking at a podium beneath a UN sign.",
     narrative:
       "Under Secretary-General (General Assembly Affairs and International Press) — leadership in coordination, communication, and high-stakes stakeholder environments.",
   },
   {
     title: "Performing Arts",
     location: "India",
-    image: "/images/journey/dance.svg",
+    image: "/images/assets/headshots/1000463939.jpg",
+    alt: "A cultural celebration with a large group in festive dress.",
     narrative:
       "Recipient of the Best Dancer Award (2015) at The Millennium School Noida; 50+ cultural performances. Ballet and jazz training shapes discipline, presence, and creative rigour.",
   },
   {
     title: "Film — Budhia Singh: Born to Run",
-    image: "/images/journey/film.svg",
     narrative:
       "Contributed to the background score of the acclaimed feature film — collaboration at the intersection of story, sound, and cultural narrative.",
   },

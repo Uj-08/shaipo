@@ -29,11 +29,10 @@ export const staggerItem = {
 };
 
 export const imageReveal = {
-  hidden: { opacity: 0, scale: 1.04, clipPath: "inset(100% 0 0 0)" },
+  hidden: { opacity: 0, scale: 1.04 },
   show: {
     opacity: 1,
     scale: 1,
-    clipPath: "inset(0% 0 0 0)",
     transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
   },
 };

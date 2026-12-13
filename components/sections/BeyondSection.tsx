@@ -19,12 +19,12 @@ export function BeyondSection() {
             <StaggerItem key={item.title}>
               <article className="grid h-full overflow-hidden rounded-sm border border-royal/15 bg-surface md:grid-cols-5">
                 {item.image && (
-                  <div className="md:col-span-2">
+                  <div className="md:col-span-2 md:h-full">
                     <ImageReveal
                       src={item.image}
-                      alt={item.title}
-                      aspectClass="aspect-[16/10] md:aspect-auto md:min-h-full md:h-full"
-                      sizes="(max-width: 768px) 100vw, 240px"
+                      alt={item.alt}
+                      aspectClass="aspect-[16/10] w-full md:aspect-auto md:h-full md:min-h-52"
+                      sizes="(max-width: 768px) 100vw, 40vw"
                     />
                   </div>
                 )}

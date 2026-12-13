@@ -82,6 +82,14 @@ export const site = {
       src: "/images/assets/headshots/1000463942.jpg",
       alt: "Shairee Sinha — cultural event",
     },
+    {
+      src: "/images/assets/headshots/1000463982.jpg",
+      alt: "Shairee Sinha speaking at a panel",
+    },
+    {
+      src: "/images/assets/headshots/1000463983.jpg",
+      alt: "Shairee Sinha with a group at an event",
+    },
   ],
 } as const;
 

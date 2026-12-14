@@ -134,7 +134,7 @@ export const projects: CaseStudy[] = [
       "Visual Communication",
     ],
     excerpt:
-      "A conscious lifestyle brand focused on tarot and healing — brand storytelling, visual communication, and space for film and campaign assets.",
+      "A conscious lifestyle brand founded by Shairee Sinha, focused on tarot and healing. Brand storytelling, visual communication, and the advertising film.",
     cover: img(
       `${assets.turiya}/1000461307.jpg`,
       "The House of Turiya — conscious lifestyle brand",
@@ -143,7 +143,7 @@ export const projects: CaseStudy[] = [
       context: [
         {
           type: "prose",
-          text: "The House of Turiya is an in-development conscious lifestyle brand at the intersection of tarot, healing, and intentional living.",
+          text: "The House of Turiya is a conscious lifestyle brand founded by Shairee Sinha, in development at the intersection of tarot, healing, and intentional living.",
         },
       ],
       challenge: [
@@ -161,7 +161,7 @@ export const projects: CaseStudy[] = [
       role: [
         {
           type: "prose",
-          text: "Developing brand identity, storytelling, and creative direction (as stated on résumé: conscious lifestyle brand focused on tarot and healing).",
+          text: "Founded the brand and lead its identity, storytelling, and creative direction (as stated on résumé: conscious lifestyle brand focused on tarot and healing).",
         },
       ],
       execution: [

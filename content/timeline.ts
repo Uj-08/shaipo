@@ -43,15 +43,15 @@ export const timeline: TimelineEntry[] = [
   {
     id: "house-of-turiya",
     period: "In development",
-    title: "Brand identity, storytelling, and creative direction",
+    title: "Founder: brand identity, storytelling, and creative direction",
     org: "The House of Turiya",
     bullets: [
-      "Shaping brand identity, storytelling, and creative direction for a conscious lifestyle brand.",
+      "Shaping brand identity, storytelling, and creative direction.",
       "Building the brand story first: philosophy, visual language, and experiential touchpoints.",
       "Developing brand philosophy and narrative around tarot, healing, and intentional living.",
       "Directing visual communication, including the advertising film.",
     ],
-    highlight: "Developing a conscious lifestyle brand focused on tarot and healing.",
+    highlight: "Building The House of Turiya-Crafting a modern approach to spirituality self-awareness and holistic well-being.",
     kind: "work",
     image: {
       src: "/images/assets/turiya/1000461275.jpg",

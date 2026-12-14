@@ -70,7 +70,7 @@ export function DeckCarousel({ slides }: { slides: readonly Slide[] }) {
   );
 
   return (
-    <figure className="mt-12">
+    <figure>
       <div
         className="w-full outline-none"
         role="region"
@@ -139,7 +139,7 @@ export function DeckCarousel({ slides }: { slides: readonly Slide[] }) {
                 onClick={() => goTo(i)}
                 className={cn(
                   "size-2 rounded-full",
-                  i === index ? "bg-gold" : "bg-royal/30",
+                  i === index ? "bg-royal" : "bg-royal/30",
                 )}
               />
             ))}

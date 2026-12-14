@@ -96,7 +96,13 @@ export function AudioFeature({ src, title }: Props) {
       aria-label={title}
       onKeyDown={onKeyDown}
     >
-      <div className="flex items-center gap-2 px-3 py-1">
+      <div className="px-4 pt-4">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color-mix(in_srgb,white_65%,var(--color-mauve))]">
+          Radio advertisement
+        </p>
+        <h3 className="mt-1 font-display text-2xl text-surface">{title}</h3>
+      </div>
+      <div className="flex items-center gap-2 px-3 py-3">
         <audio
           ref={audioRef}
           className="hidden"
@@ -151,9 +157,6 @@ export function AudioFeature({ src, title }: Props) {
           {muted ? <VolumeX className="size-4" aria-hidden /> : <Volume2 className="size-4" aria-hidden />}
         </button>
       </div>
-      <figcaption className="bg-surface px-4 py-2 text-xs uppercase tracking-widest text-mauve">
-        {title}
-      </figcaption>
     </figure>
   );
 }

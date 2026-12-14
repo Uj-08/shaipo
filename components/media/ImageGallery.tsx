@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { IntrinsicPhoto } from "@/components/ui/IntrinsicPhoto";
 import { PlaceholderFrame } from "@/components/ui/PlaceholderFrame";
 import { cn } from "@/lib/cn";
 
@@ -38,6 +39,10 @@ function pointerOutside(event: globalThis.PointerEvent, dialog: HTMLDialogElemen
     event.clientY < rect.top ||
     event.clientY > rect.bottom
   );
+}
+
+function isPlaceholder(item: Item) {
+  return item.placeholder || item.src.endsWith(".svg");
 }
 
 export function ImageGallery({ items }: { items: Item[] }) {
@@ -106,7 +111,8 @@ export function ImageGallery({ items }: { items: Item[] }) {
   const item = items[index];
   if (!item) return null;
 
-  function onCarouselKeyDown(event: KeyboardEvent<HTMLElement>) {
+  function onDialogKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (count < 2) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       goTo(index - 1);
@@ -116,8 +122,9 @@ export function ImageGallery({ items }: { items: Item[] }) {
     }
   }
 
-  function onDialogKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
-    if (count < 2) return;
+  function onCarouselKeyDown(event: KeyboardEvent<HTMLElement>) {
+    const target = event.target as HTMLElement;
+    if (target.closest("button")) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       goTo(index - 1);
@@ -156,13 +163,7 @@ export function ImageGallery({ items }: { items: Item[] }) {
           </>
         )}
         <div className="relative min-h-0 flex-1">
-          <Image
-            src={item.src}
-            alt=""
-            fill
-            className="object-contain"
-            sizes="100vw"
-          />
+          <Image src={item.src} alt="" fill className="object-contain" sizes="100vw" />
         </div>
         <h1 id={titleId} className="px-4 py-3 text-xs font-normal uppercase tracking-widest text-mauve">
           {count > 1 ? `${item.alt} · ${index + 1} / ${count}` : item.alt}
@@ -173,14 +174,20 @@ export function ImageGallery({ items }: { items: Item[] }) {
 
   if (count === 1) {
     return (
-      <div className="mt-12">
-        <PlaceholderFrame
-          src={item.src}
-          alt={item.alt}
-          label={item.placeholder ? "Replace asset" : undefined}
-          aspect="wide"
-          onOpen={() => setOpen(true)}
-        />
+      <div>
+        {isPlaceholder(item) ? (
+          <PlaceholderFrame
+            src={item.src}
+            alt={item.alt}
+            label={item.placeholder ? "Replace asset" : undefined}
+            aspect="wide"
+            onOpen={() => setOpen(true)}
+          />
+        ) : (
+          <button type="button" onClick={() => setOpen(true)} className="block w-full cursor-zoom-in text-left">
+            <IntrinsicPhoto src={item.src} alt={item.alt} />
+          </button>
+        )}
         {dialog}
       </div>
     );
@@ -199,7 +206,7 @@ export function ImageGallery({ items }: { items: Item[] }) {
   );
 
   return (
-    <figure className="mt-12">
+    <figure>
       <div
         className="w-full outline-none"
         role="region"
@@ -213,6 +220,9 @@ export function ImageGallery({ items }: { items: Item[] }) {
         </p>
         <div
           id={`${carouselId}-panel`}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${index + 1} of ${count}`}
           className="relative aspect-video overflow-hidden rounded-sm bg-cosmic ring-1 ring-royal/15"
         >
           {reduced ? (
@@ -251,8 +261,10 @@ export function ImageGallery({ items }: { items: Item[] }) {
               aria-controls={`${carouselId}-panel`}
               aria-label={`Photo ${i + 1} of ${count}`}
               onClick={() => goTo(i)}
-              className={cn("size-2 rounded-full", i === index ? "bg-gold" : "bg-royal/30")}
-            />
+              className="inline-flex size-6 items-center justify-center"
+            >
+              <span className={cn("rounded-full", i === index ? "size-2.5 bg-royal" : "size-2 bg-royal/30")} />
+            </button>
           ))}
         </div>
       </div>

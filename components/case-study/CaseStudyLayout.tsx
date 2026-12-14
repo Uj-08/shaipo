@@ -1,55 +1,78 @@
 import Link from "next/link";
 import type { CaseStudy } from "@/content/types";
 import { getTimelineEntriesForProject } from "@/content/timeline";
+import { IntrinsicPhoto } from "@/components/ui/IntrinsicPhoto";
 import { PlaceholderFrame } from "@/components/ui/PlaceholderFrame";
-import { VideoFeature } from "@/components/media/VideoFeature";
-import { ImageGallery } from "@/components/media/ImageGallery";
-import { DeckCarousel } from "@/components/media/DeckCarousel";
-import { AudioFeature } from "@/components/media/AudioFeature";
-import { YoutubeEmbed } from "@/components/media/YoutubeEmbed";
-import { WorkExperienceList } from "@/components/work/WorkExperienceList";
+import { CaseStudyEssay } from "@/components/case-study/CaseStudyEssay";
 import { ArrowLeft } from "lucide-react";
 
 type NavItem = { id: string; title: string };
 
 function caseStudyNav(project: CaseStudy): NavItem[] {
   const items: NavItem[] = [];
-  const verified = project.metrics?.filter((m) => m.verified) ?? [];
-  const metricVideos = project.media?.videos?.filter((v) => v.placement === "metrics") ?? [];
-  if (verified.length > 0 || metricVideos.length > 0) {
-    const title =
-      verified.length === 1 && metricVideos.length <= 1
-        ? verified[0].label
-        : metricVideos.length === 1 && verified.length === 0
-          ? metricVideos[0].title
-          : "Results";
-    items.push({ id: "results", title });
-  }
-  if (getTimelineEntriesForProject(project.relatedTimelineIds ?? []).length > 0) {
+  const entries = getTimelineEntriesForProject(project.relatedTimelineIds ?? []);
+  if (entries.length > 0) {
     items.push({ id: "experience", title: "My role and responsibilities" });
   }
-  const films = project.media?.videos?.filter((v) => v.placement !== "metrics") ?? [];
+  const verified = project.metrics?.filter((metric) => metric.verified) ?? [];
+  const metricVideos = project.media?.videos?.filter((video) => video.placement === "metrics") ?? [];
+  if (metricVideos.length === 0 && verified.length > 0) {
+    items.push({
+      id: "results",
+      title: verified.length === 1 ? verified[0].label : "Results",
+    });
+  }
+  const films = project.media?.videos?.filter((video) => video.placement !== "metrics") ?? [];
   if (films.length === 1) items.push({ id: "film", title: films[0].title });
   else if (films.length > 1) items.push({ id: "film", title: "Film" });
   if ((project.media?.slides?.length ?? 0) > 0) items.push({ id: "deck", title: "Brand deck" });
   if ((project.media?.gallery?.length ?? 0) > 0) items.push({ id: "gallery", title: "Gallery" });
   const audio = project.media?.audio ?? [];
-  if (audio.length === 1) items.push({ id: "radio-ad", title: audio[0].title });
-  else if (audio.length > 1) items.push({ id: "radio-ad", title: "Radio ads" });
   const youtube = project.media?.youtube ?? [];
-  if (youtube.length === 1) items.push({ id: "video-ad", title: youtube[0].title });
-  else if (youtube.length > 1) items.push({ id: "video-ad", title: "Video ads" });
+  if (audio.length > 0 && youtube.length > 0) {
+    items.push({ id: "campaign", title: "Campaign" });
+  } else if (audio.length === 1) {
+    items.push({ id: "radio-ad", title: audio[0].title });
+  } else if (audio.length > 1) {
+    items.push({ id: "radio-ad", title: "Radio ads" });
+  } else if (youtube.length === 1) {
+    items.push({ id: "video-ad", title: youtube[0].title });
+  } else if (youtube.length > 1) {
+    items.push({ id: "video-ad", title: "Video ads" });
+  }
   return items;
 }
 
+function SectionLinks({ items, className }: { items: NavItem[]; className: string }) {
+  return items.map((item) => (
+    <a key={item.id} href={`#${item.id}`} className={className}>
+      {item.title}
+    </a>
+  ));
+}
+
 export function CaseStudyLayout({ project }: { project: CaseStudy }) {
-  const experienceIds = project.relatedTimelineIds ?? [];
-  const audio = project.media?.audio ?? [];
-  const youtube = project.media?.youtube ?? [];
+  const entries = getTimelineEntriesForProject(project.relatedTimelineIds ?? []);
   const navItems = caseStudyNav(project);
-  const verifiedMetrics = project.metrics?.filter((m) => m.verified) ?? [];
-  const metricVideos = project.media?.videos?.filter((v) => v.placement === "metrics") ?? [];
-  const films = project.media?.videos?.filter((v) => v.placement !== "metrics") ?? [];
+  const linkClass =
+    "block text-xs font-semibold uppercase tracking-wide text-mauve hover:text-royal";
+  const photoCover = !project.cover.placeholder && !project.cover.src.endsWith(".svg");
+  const cover = project.cover.placeholder || project.cover.src.endsWith(".svg") ? (
+    <div className="w-full overflow-hidden rounded-sm ring-1 ring-gold/40">
+      <PlaceholderFrame
+        src={project.cover.src}
+        alt={project.cover.alt}
+        aspect="wide"
+        label={project.cover.placeholder ? "Cover — replace asset" : undefined}
+      />
+    </div>
+  ) : (
+    <IntrinsicPhoto
+      src={project.cover.src}
+      alt={project.cover.alt}
+      className="h-auto max-h-[min(32rem,50dvh)] w-auto max-w-full rounded-sm ring-1 ring-gold/40"
+    />
+  );
 
   return (
     <article className="min-h-screen bg-surface">
@@ -62,110 +85,46 @@ export function CaseStudyLayout({ project }: { project: CaseStudy }) {
             <ArrowLeft className="h-4 w-4" aria-hidden />
             Selected work
           </Link>
-          <p className="mt-8 font-display text-6xl text-gold md:text-8xl">{project.index}</p>
-          <h1 className="mt-4 font-display text-4xl text-surface md:text-6xl">{project.title}</h1>
-          <p className="mt-6 max-w-2xl text-lg text-surface/75">{project.excerpt}</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.categories.map((c) => (
-              <span key={c} className="text-xs uppercase tracking-wider text-mauve">
-                {c}
-              </span>
-            ))}
+          <div className={photoCover ? "mt-8 grid items-center gap-8 md:grid-cols-12" : "mt-8"}>
+            <div className={photoCover ? "md:col-span-7" : undefined}>
+              <p className="font-display text-6xl text-gold md:text-8xl">{project.index}</p>
+              <h1 className="mt-4 font-display text-4xl text-surface md:text-6xl">{project.title}</h1>
+              <p className="mt-6 max-w-2xl text-lg text-surface/75">{project.excerpt}</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.categories.map((category) => (
+                  <span key={category} className="text-xs uppercase tracking-wider text-mauve">
+                    {category}
+                  </span>
+                ))}
+              </div>
+            </div>
+            {photoCover && <div className="justify-self-center md:col-span-5 md:justify-self-end">{cover}</div>}
           </div>
+          {!photoCover && <div className="mt-10 flex justify-center">{cover}</div>}
+          {navItems.length > 0 && (
+            <nav
+              className="mt-8 flex gap-4 overflow-x-auto md:hidden"
+              aria-label="Case study sections"
+            >
+              <SectionLinks
+                items={navItems}
+                className="shrink-0 text-xs font-semibold uppercase tracking-wide text-surface/80 hover:text-gold"
+              />
+            </nav>
+          )}
         </div>
       </div>
 
       <div className="mx-auto grid max-w-6xl gap-16 px-5 py-16 md:grid-cols-12 md:px-8">
-        <aside className="hidden md:col-span-3 md:block">
-          <nav className="sticky top-28 space-y-2" aria-label="Case study sections">
-            {navItems.map((s) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="block text-xs font-semibold uppercase tracking-wide text-mauve hover:text-royal"
-              >
-                {s.title}
-              </a>
-            ))}
-          </nav>
-        </aside>
-
-        <div className="md:col-span-9">
-          <PlaceholderFrame
-            src={project.cover.src}
-            alt={project.cover.alt}
-            aspect="wide"
-            label={project.cover.placeholder ? "Cover — replace asset" : undefined}
-            className="mb-16"
-          />
-
-          {(verifiedMetrics.length > 0 || metricVideos.length > 0) && (
-            <div id="results" className="mb-16 scroll-mt-28 space-y-6">
-              {verifiedMetrics.length > 0 && (
-                <dl className="grid gap-6 sm:grid-cols-3">
-                  {verifiedMetrics.map((m) => (
-                    <div key={m.label} className="border border-royal/15 p-6">
-                      <dt className="text-xs uppercase tracking-widest text-mauve">{m.label}</dt>
-                      <dd className="mt-2 font-display text-3xl text-royal">{m.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              {metricVideos.map((video) => (
-                <VideoFeature
-                  key={video.src}
-                  src={video.src}
-                  poster={video.poster}
-                  title={video.title}
-                  placeholder={video.placeholder}
-                />
-              ))}
-            </div>
-          )}
-
-          <WorkExperienceList timelineIds={experienceIds} />
-
-          {films.length > 0 && (
-            <div id="film" className="scroll-mt-28 space-y-6">
-              {films.map((video) => (
-                <VideoFeature
-                  key={video.src}
-                  src={video.src}
-                  poster={video.poster}
-                  title={video.title}
-                  placeholder={video.placeholder}
-                />
-              ))}
-            </div>
-          )}
-
-          {project.media?.slides && project.media.slides.length > 0 && (
-            <div id="deck" className="scroll-mt-28">
-              <DeckCarousel slides={project.media.slides} />
-            </div>
-          )}
-
-          {project.media?.gallery && project.media.gallery.length > 0 && (
-            <div id="gallery" className="scroll-mt-28">
-              <ImageGallery items={project.media.gallery} />
-            </div>
-          )}
-
-          {audio.length > 0 && (
-            <div id="radio-ad" className="mt-16 scroll-mt-28">
-              {audio.map((clip) => (
-                <AudioFeature key={clip.src} src={clip.src} title={clip.title} />
-              ))}
-            </div>
-          )}
-
-          {youtube.length > 0 && (
-            <div id="video-ad" className="scroll-mt-28">
-              {youtube.map((video) => (
-                <YoutubeEmbed key={video.id} id={video.id} title={video.title} />
-              ))}
-            </div>
-          )}
+        {navItems.length > 0 && (
+          <aside className="hidden md:col-span-3 md:block">
+            <nav className="sticky top-28 space-y-2" aria-label="Case study sections">
+              <SectionLinks items={navItems} className={linkClass} />
+            </nav>
+          </aside>
+        )}
+        <div className={navItems.length > 0 ? "md:col-span-9" : "md:col-span-12"}>
+          <CaseStudyEssay project={project} entries={entries} />
         </div>
       </div>
     </article>

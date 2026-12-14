@@ -2,7 +2,7 @@ type Props = { id: string; title: string };
 
 export function YoutubeEmbed({ id, title }: Props) {
   return (
-    <figure className="mt-12 overflow-hidden rounded-sm bg-cosmic ring-1 ring-royal/15">
+    <figure className="overflow-hidden rounded-sm bg-cosmic ring-1 ring-royal/15">
       <div className="relative aspect-video">
         <iframe
           className="absolute inset-0 h-full w-full"

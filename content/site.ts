@@ -39,10 +39,10 @@ export const site = {
     { label: "Canva", icon: "palette" },
   ],
   stats: [
-    { value: "8+", label: "Professional roles", detail: "Content, brand & marketing" },
-    { value: "4", label: "Case studies", detail: "Brand & campaign stories" },
-    { value: "2", label: "Podcast episodes", detail: "KareerTrek" },
+    // { value: "8+", label: "Professional roles", detail: "Content, brand & marketing" },
     { value: "50+", label: "Cultural performances", detail: "Dance & arts" },
+    { value: "2", label: "Podcast episodes", detail: "KareerTrek" },
+    { value: "4", label: "Case studies", detail: "Brand & campaign stories" },
   ],
   languages: ["English — Proficient", "Hindi — Proficient"],
   certification: "Certified Master Channeler",

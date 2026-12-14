@@ -4,7 +4,7 @@ import { useState } from "react";
 import { site } from "@/content/site";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { ArrowUp, Check, Copy, Download } from "lucide-react";
+import { ArrowUp, Check, Copy, Download, ExternalLink } from "lucide-react";
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -37,15 +37,23 @@ export function ContactSection() {
               >
                 {site.contact.email}
               </a>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-cosmic px-5 py-3 text-sm font-semibold text-gold hover:bg-royal"
-              >
-                {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
-                {copied ? "Copied" : "Copy email"}
-              </button>
-              <p className="mt-6 text-sm text-obsidian/60">{site.contact.linkedinLabel}</p>
+              <div className="mt-8 flex flex-col items-start gap-4">
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-2 rounded-full bg-cosmic px-5 py-3 text-sm font-semibold text-gold hover:bg-royal"
+                >
+                  {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+                  {copied ? "Copied" : "Copy email"}
+                </button>
+                {site.contact.linkedin ? (
+                  <ButtonLink href={site.contact.linkedin} variant="outline" external>
+                    <ExternalLink className="h-4 w-4" aria-hidden />
+                    View LinkedIn profile
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </ButtonLink>
+                ) : null}
+              </div>
             </div>
             <div className="flex flex-col gap-4 md:items-start">
               <ButtonLink href={site.resumePath} variant="gold" download>

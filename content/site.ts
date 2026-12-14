@@ -49,8 +49,8 @@ export const site = {
   interests: ["Spiritual Practices", "Reading", "Dance — Ballet & Jazz"],
   contact: {
     email: "aisha77654@gmail.com",
-    linkedin: "",
-    linkedinLabel: "LinkedIn — add your URL in content/site.ts",
+    linkedin: "https://www.linkedin.com/in/shairee-sinha-98193020b",
+    linkedinLabel: "LinkedIn",
     location: "Delhi / Noida, India",
     availability: "Open to brand, strategy, and client-facing roles",
     headline: "Have an idea? Lets talk!",

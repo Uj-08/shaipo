@@ -50,7 +50,7 @@ Wire paths in [`content/projects.ts`](content/projects.ts). For video, set `medi
 
 ### LinkedIn
 
-Set `contact.linkedin` and `contact.linkedinLabel` in `content/site.ts`, then wire a link in `ContactSection` when ready.
+Set `contact.linkedin` and `contact.linkedinLabel` in `content/site.ts`. `ContactSection` renders the link only when `contact.linkedin` is non-empty.
 
 ## Deploy on Vercel
 

@@ -3,6 +3,7 @@ import { videoIsPortrait } from "@/lib/videoOrientation";
 import { AudioFeature } from "@/components/media/AudioFeature";
 import { DeckCarousel } from "@/components/media/DeckCarousel";
 import { ImageGallery } from "@/components/media/ImageGallery";
+import { MediaCarousel } from "@/components/media/MediaCarousel";
 import { VideoFeature } from "@/components/media/VideoFeature";
 import { YoutubeEmbed } from "@/components/media/YoutubeEmbed";
 import { IntrinsicPhoto } from "@/components/ui/IntrinsicPhoto";
@@ -80,10 +81,17 @@ export function CaseStudyEssay({
 
   return (
     <div className="flex flex-col gap-8">
-      {entries.map((entry) => (
-        <section id={entry === entries[0] ? "experience" : undefined} key={entry.id} className="scroll-mt-28">
+      {entries.map((entry) => {
+        const carousel = (entry.slides?.length ?? 0) > 0;
+        const hasMedia = carousel || Boolean(entry.image);
+        return (
+        <section
+          id={carousel ? entry.id : entry === entries[0] ? "experience" : undefined}
+          key={entry.id}
+          className="scroll-mt-28"
+        >
           <div className="grid items-start gap-6 md:grid-cols-12">
-            <div className={entry.image ? "md:col-span-7" : "md:col-span-12"}>
+            <div className={hasMedia ? "md:col-span-7" : "md:col-span-12"}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mauve">{entry.period}</p>
               <h2 className="mt-1 font-display text-3xl text-royal">{entry.org}</h2>
               <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-obsidian/60">{entry.title}</p>
@@ -98,14 +106,19 @@ export function CaseStudyEssay({
                 </ul>
               )}
             </div>
-            {entry.image && (
-              <div className="md:col-span-5">
-                <RolePhoto entry={entry} />
+            {hasMedia && (
+              <div className="min-w-0 md:col-span-5">
+                {carousel && entry.slides ? (
+                  <MediaCarousel slides={entry.slides} label={entry.org} />
+                ) : (
+                  <RolePhoto entry={entry} />
+                )}
               </div>
             )}
           </div>
         </section>
-      ))}
+        );
+      })}
 
       {!paired && verified.length > 0 && (
         <section id="results" className="scroll-mt-28">

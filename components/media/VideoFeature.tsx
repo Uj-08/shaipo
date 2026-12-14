@@ -17,6 +17,9 @@ type Props = {
   title: string;
   placeholder?: boolean;
   orientation?: "portrait" | "landscape";
+  bare?: boolean;
+  width?: number;
+  height?: number;
 };
 
 type Frame = { width: number; height: number };
@@ -40,7 +43,16 @@ function formatTime(seconds: number) {
   return `${minutes}:${secs.toString().padStart(2, "0")}`;
 }
 
-export function VideoFeature({ src, poster, title, placeholder, orientation = "landscape" }: Props) {
+export function VideoFeature({
+  src,
+  poster,
+  title,
+  placeholder,
+  orientation = "landscape",
+  bare = false,
+  width,
+  height,
+}: Props) {
   if (placeholder || !src) {
     return (
       <figure className="overflow-hidden rounded-sm ring-1 ring-royal/15">
@@ -63,7 +75,17 @@ export function VideoFeature({ src, poster, title, placeholder, orientation = "l
     );
   }
 
-  return <SitePlayer src={src} poster={poster} title={title} orientation={orientation} />;
+  return (
+    <SitePlayer
+      src={src}
+      poster={poster}
+      title={title}
+      orientation={orientation}
+      bare={bare}
+      width={width}
+      height={height}
+    />
+  );
 }
 
 function pointerOutside(event: globalThis.PointerEvent, dialog: HTMLDialogElement) {
@@ -81,11 +103,17 @@ function SitePlayer({
   poster,
   title,
   orientation,
+  bare,
+  width,
+  height,
 }: {
   src: string;
   poster?: string;
   title: string;
   orientation: "portrait" | "landscape";
+  bare: boolean;
+  width?: number;
+  height?: number;
 }) {
   const playButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -103,7 +131,11 @@ function SitePlayer({
   const [duration, setDuration] = useState(0);
   const timeRef = useRef(0);
   const [frame, setFrame] = useState<Frame>(
-    orientation === "portrait" ? { width: 720, height: 1280 } : { width: 1280, height: 720 },
+    width && height
+      ? { width, height }
+      : orientation === "portrait"
+        ? { width: 720, height: 1280 }
+        : { width: 1280, height: 720 },
   );
 
   useEffect(() => {
@@ -247,11 +279,12 @@ function SitePlayer({
     setCurrentTime(video.currentTime);
   }
 
+  const hideFilm = bare && !playing && currentTime === 0 && !open;
   const video = (
     <video
       ref={videoRef}
-      className={`absolute inset-0 z-0 block h-full w-full ${open ? "bg-obsidian" : ""}`}
-      style={{ objectFit: open ? "contain" : "cover" }}
+      className={`absolute inset-0 z-0 block h-full w-full ${open ? "bg-obsidian" : ""} ${hideFilm ? "opacity-0" : ""}`}
+      style={{ objectFit: open || bare ? "contain" : "cover" }}
       width={frame.width}
       height={frame.height}
       preload="metadata"
@@ -281,13 +314,23 @@ function SitePlayer({
       <figure
         className="player-frame group overflow-clip rounded-sm bg-cosmic ring-1 ring-royal/15"
         data-orientation={portrait ? "portrait" : "landscape"}
+        data-bare={bare ? "true" : undefined}
         style={playerStyle}
         tabIndex={0}
         aria-label={title}
         onKeyDown={onPreviewKeyDown}
       >
         <div ref={inlineStageRef} className="player-stage">
-          {poster ? (
+          {poster && bare ? (
+            <img
+              src={poster}
+              alt=""
+              width={frame.width}
+              height={frame.height}
+              className="campaign-photo object-contain"
+              style={{ "--photo-ratio": String(frame.width / frame.height) } as CSSProperties}
+            />
+          ) : poster ? (
             <Image
               src={poster}
               alt=""
@@ -322,9 +365,11 @@ function SitePlayer({
             <Maximize2 className="size-4" aria-hidden />
           </button>
         </div>
-        <figcaption className="bg-surface px-4 py-2 text-xs uppercase tracking-widest text-mauve">
-          {title}
-        </figcaption>
+        {bare ? null : (
+          <figcaption className="bg-surface px-4 py-2 text-xs uppercase tracking-widest text-mauve">
+            {title}
+          </figcaption>
+        )}
       </figure>
       <dialog
         ref={dialogRef}

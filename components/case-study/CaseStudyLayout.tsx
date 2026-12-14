@@ -11,7 +11,10 @@ type NavItem = { id: string; title: string };
 function caseStudyNav(project: CaseStudy): NavItem[] {
   const items: NavItem[] = [];
   const entries = getTimelineEntriesForProject(project.relatedTimelineIds ?? []);
-  if (entries.length > 0) {
+  const slid = entries.filter((entry) => (entry.slides?.length ?? 0) > 0);
+  if (slid.length > 1) {
+    for (const entry of slid) items.push({ id: entry.id, title: entry.org });
+  } else if (entries.length > 0) {
     items.push({ id: "experience", title: "My role and responsibilities" });
   }
   const verified = project.metrics?.filter((metric) => metric.verified) ?? [];

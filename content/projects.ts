@@ -7,9 +7,6 @@ const assets = {
   turiya: "/images/assets/turiya",
   purplePower:
     "/images/assets/campaignsimpactcmoprahladkakkarpurplepowerandkar",
-  harvestmoon: "/images/assets/harvestmoon",
-  dilchahata: "/images/assets/dilchahata",
-  copywriting: "/images/assets/copywriting",
 } as const;
 
 const img = (src: string, alt: string) => ({ src, alt });
@@ -206,8 +203,14 @@ export const projects: CaseStudy[] = [
   {
     slug: "advertising-campaigns",
     index: "03",
-    relatedTimelineIds: ["yesu-can", "the-jurni", "rajasthan-studio", "healing-power"],
-    title: "Content, Advertising, Campaigns & Copywriting",
+    relatedTimelineIds: [
+      "purple-for-power",
+      "harvest-moon",
+      "dil-chahta-hai",
+      "riders-fest",
+      "p-pop-culture",
+    ],
+    title: "Content, Campaigns & Events",
     categories: [
       "Campaign Ideation",
       "Copywriting",
@@ -216,7 +219,7 @@ export const projects: CaseStudy[] = [
       "On-ground",
     ],
     excerpt:
-      "Modular campaign work including women's day advocacy, local brand identity, and festival-led experiential ideas.",
+      "Purple for Power, The Harvest Moon bakery, Kya Dil Chahta Hai?, Riders Music Festival, and Karan Aujla’s P-Pop Culture.",
     cover: img(
       `${assets.purplePower}/1000461297.jpg`,
       "Purple for Power — Women's Day campaign",
@@ -243,7 +246,9 @@ export const projects: CaseStudy[] = [
           items: [
             "Purple for Power — Women's Day: awareness initiative promoting gender equity.",
             "The Harvest Moon (Jibhi): brand identity and marketing roadmap for a local bakery.",
-            "Global Literary Fest / Global Film Festival / Rendezvous 2026: zero-investment tarot experience; full user journey design.",
+            "Kya Dil Chahta Hai?: a four-day campaign to feel, express, and connect.",
+            "Riders Music Festival, on the ground.",
+            "Karan Aujla’s P-Pop Culture.",
           ],
         },
       ],
@@ -272,36 +277,6 @@ export const projects: CaseStudy[] = [
           text: "Revenue generated noted for festival tarot experience on résumé — specific figures to be added when verified.",
         },
         ph("Verified metrics — add when documented"),
-      ],
-    },
-    media: {
-      gallery: [
-        img(`${assets.purplePower}/1000461254.jpg`, "Purple for Power — gender equity"),
-        img(`${assets.purplePower}/1000461256.jpg`, "Purple for Power — Women's Day"),
-        img(`${assets.purplePower}/1000461276.jpg`, "Purple for Power — awareness initiative"),
-        img(`${assets.purplePower}/1000461292.jpg`, "Purple for Power — campaign visual"),
-        img(`${assets.purplePower}/1000461293.jpg`, "Purple for Power — on-ground"),
-        img(`${assets.purplePower}/1000461294.jpg`, "Purple for Power — social creative"),
-        img(`${assets.purplePower}/1000461295.jpg`, "Purple for Power — advocacy"),
-        img(`${assets.purplePower}/1000461296.jpg`, "Purple for Power — print"),
-        img(`${assets.purplePower}/1000461297.jpg`, "Purple for Power — key visual"),
-        img(`${assets.purplePower}/1000461305.jpg`, "Purple for Power — campaign asset"),
-        img(`${assets.purplePower}/1000461306.jpg`, "Purple for Power — creative"),
-        img(`${assets.harvestmoon}/1000461311.jpg`, "The Harvest Moon — Jibhi bakery identity"),
-        img(`${assets.harvestmoon}/1000461312.jpg`, "The Harvest Moon — brand identity"),
-        img(`${assets.harvestmoon}/1000461313.jpg`, "The Harvest Moon — marketing visuals"),
-        img(`${assets.dilchahata}/1000461288.jpg`, "Dil Chahata — campaign"),
-        img(`${assets.dilchahata}/1000461289.jpg`, "Dil Chahata — creative"),
-        img(`${assets.copywriting}/1000461314.jpg`, "Copywriting — campaign copy"),
-        img(`${assets.copywriting}/1000461315.jpg`, "Copywriting — print ad"),
-        img(`${assets.copywriting}/1000461316.jpg`, "Copywriting — social copy"),
-        img(`${assets.copywriting}/1000461317.jpg`, "Copywriting — brand voice"),
-        img(`${assets.copywriting}/1000461318.jpg`, "Copywriting — campaign ideation"),
-        img(`${assets.copywriting}/1000461319.jpg`, "Copywriting — messaging"),
-        img(`${assets.copywriting}/1000461320.jpg`, "Copywriting — long-form"),
-        img(`${assets.copywriting}/1000461321.jpg`, "Copywriting — creative"),
-        img(`${assets.copywriting}/1000461322.jpg`, "Copywriting — headline"),
-        img(`${assets.copywriting}/1000461323.jpg`, "Copywriting — execution"),
       ],
     },
   },

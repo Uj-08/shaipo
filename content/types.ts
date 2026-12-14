@@ -55,6 +55,10 @@ export type CaseStudy = {
   relatedTimelineIds?: string[];
 };
 
+export type CampaignSlide =
+  | { type: "image"; src: string; alt: string; width: number; height: number }
+  | { type: "video"; src: string; poster: string; title: string; alt: string; width: number; height: number };
+
 export type TimelineEntry = {
   id: string;
   period: string;
@@ -63,6 +67,7 @@ export type TimelineEntry = {
   bullets: string[];
   highlight?: string;
   image?: { src: string; alt: string; placeholder?: boolean };
+  slides?: CampaignSlide[];
   kind: "work" | "education" | "achievement";
 };
 

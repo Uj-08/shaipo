@@ -87,7 +87,7 @@ export function CaseStudyEssay({
         const hasMedia = carousel || Boolean(entry.image) || Boolean(entry.youtube);
         return (
         <section
-          id={carousel ? entry.id : entry === entries[0] ? "experience" : undefined}
+          id={carousel || entries.length > 1 ? entry.id : entry === entries[0] ? "experience" : undefined}
           key={entry.id}
           className="scroll-mt-28"
         >

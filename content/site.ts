@@ -67,8 +67,8 @@ export const site = {
       alt: "Shairee Sinha — editorial portrait",
     },
     {
-      src: "/images/assets/headshots/1000463939.jpg",
-      alt: "Shairee Sinha — candid portrait",
+      src: "/images/assets/campaignsimpactcmoprahladkakkarpurplepowerandkar/1000461276.jpg",
+      alt: "Shairee Sinha — Prahalad Kakkar",
     },
     {
       src: "/images/assets/headshots/1000463941.jpg",

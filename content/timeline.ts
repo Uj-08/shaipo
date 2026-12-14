@@ -313,8 +313,8 @@ export const beyondHighlights = [
   {
     title: "Consilium Model United Nations",
     location: "2016–17",
-    image: "/images/assets/headshots/1000461328.jpg",
-    alt: "Shairee Sinha speaking at a podium beneath a UN sign.",
+    image: "/images/assets/ibtidakrakowlpjpconsilium/1000467930.jpg",
+    alt: "Consilium MUN 2016 welcome banner with delegates lined up at the entrance.",
     narrative:
       "Under Secretary-General (General Assembly Affairs and International Press) — leadership in coordination, communication, and high-stakes stakeholder environments.",
   },

@@ -53,6 +53,7 @@ export type CaseStudy = {
   };
   metrics?: { label: string; value: string; verified: boolean }[];
   relatedTimelineIds?: string[];
+  copywriting?: { intro: string; slides: CampaignSlide[] };
 };
 
 export type CampaignSlide =
@@ -67,6 +68,7 @@ export type TimelineEntry = {
   bullets: string[];
   highlight?: string;
   image?: { src: string; alt: string; placeholder?: boolean };
+  youtube?: { id: string; title: string };
   slides?: CampaignSlide[];
   kind: "work" | "education" | "achievement";
 };

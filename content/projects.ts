@@ -1,4 +1,4 @@
-import type { CaseStudy } from "./types";
+import type { CampaignSlide, CaseStudy } from "./types";
 
 const ph = (label: string) => ({ type: "placeholder" as const, label });
 
@@ -10,6 +10,14 @@ const assets = {
 } as const;
 
 const img = (src: string, alt: string) => ({ src, alt });
+
+const copySlide = (file: string, alt: string, width: number, height: number): CampaignSlide => ({
+  type: "image",
+  src: `/images/assets/copywriting/${file}`,
+  alt,
+  width,
+  height,
+});
 
 export const projects: CaseStudy[] = [
   {
@@ -219,7 +227,7 @@ export const projects: CaseStudy[] = [
       "On-ground",
     ],
     excerpt:
-      "Purple for Power, The Harvest Moon bakery, Kya Dil Chahta Hai?, Riders Music Festival, and Karan Aujla’s P-Pop Culture.",
+      "Purple for Power, The Harvest Moon bakery, Dil Chahta Hai?, Riders Music Festival, and Karan Aujla’s P-Pop Culture.",
     cover: img(
       "/images/assets/1000461305.jpg",
       "Shairee Sinha at the Impact CMO 40 Under Forty 2026 wall",
@@ -246,7 +254,7 @@ export const projects: CaseStudy[] = [
           items: [
             "Purple for Power — Women's Day: awareness initiative promoting gender equity.",
             "The Harvest Moon (Jibhi): brand identity and marketing roadmap for a local bakery.",
-            "Kya Dil Chahta Hai?: a four-day campaign to feel, express, and connect.",
+            "Dil Chahta Hai?: a four-day campaign to feel, express, and connect.",
             "Riders Music Festival, on the ground.",
             "Karan Aujla’s P-Pop Culture.",
           ],
@@ -284,7 +292,7 @@ export const projects: CaseStudy[] = [
     slug: "creative-cultural-leadership",
     index: "04",
     relatedTimelineIds: ["ibtida-marketing", "ibtida-ad", "prakash-jha"],
-    title: "Creative & Cultural Leadership",
+    title: "Copywriting & Creative Leadership",
     categories: [
       "Cultural Leadership",
       "Performing Arts",
@@ -293,11 +301,10 @@ export const projects: CaseStudy[] = [
     ],
     excerpt:
       "Multidisciplinary creative journey — dance, film, festivals, and leadership experiences that inform strategic and cultural sensitivity in brand work.",
-    cover: {
-      src: "/images/placeholders/leadership.svg",
-      alt: "Cultural leadership placeholder",
-      placeholder: true,
-    },
+    cover: img(
+      "/images/assets/ibtidakrakowlpjpconsilium/1000467932.jpg",
+      "Shairee Sinha during the 16th Court Dance Festival, Kraków, 2015",
+    ),
     narrative: {
       context: [
         {
@@ -360,23 +367,27 @@ export const projects: CaseStudy[] = [
         },
       ],
     },
-    media: {
-      gallery: [
-        {
-          src: "/images/placeholders/culture-1.svg",
-          alt: "Cultural photo placeholder",
-          placeholder: true,
-        },
-        {
-          src: "/images/placeholders/culture-2.svg",
-          alt: "Performance placeholder",
-          placeholder: true,
-        },
+    copywriting: {
+      intro:
+        "From campaign concepts to compelling copy, a collection of ideas built to catch attention, spark conversations and make brands memorable.",
+      slides: [
+        copySlide("1000468002.jpg", "Brief · HBO. Color should not decide if the casting is right.", 1256, 1251),
+        copySlide("1000461314.jpg", "Ad · Magic has no color.", 1536, 1024),
+        copySlide("1000461315.jpg", "Ad · The wand chooses the wizard. Not their color.", 1406, 768),
+        copySlide("1000467991.jpg", "Brief · Porsche. Rewrite three existing ads.", 1260, 908),
+        copySlide("1000461316.jpg", "Ad · PORS Shhh. Quiet fast.", 1024, 1536),
+        copySlide("1000461317.jpg", "Ad · Quiet fast.", 1131, 1600),
+        copySlide("1000467993.jpg", "Brief · Nokia 3310.", 1260, 1151),
+        copySlide("1000461318.jpg", "Ad · Experience ground-breaking battery life.", 1131, 1600),
+        copySlide("1000461319.jpg", "Ad · It’s not the phone that breaks. It’s the ground.", 1254, 1254),
+        copySlide("1000461320.jpg", "Ad · Screen time? Easier on your eyes.", 1587, 2245),
+        copySlide("1000468006.jpg", "Brief · War and conflict.", 1260, 1489),
+        copySlide("1000461321.jpg", "Ad · The Warhead.", 1054, 1492),
+        copySlide("1000461322.jpg", "Ad · We survived a virus. Can we survive ourselves?", 1536, 1024),
+        copySlide("1000468014.jpg", "Brief · A hobby.", 1260, 839),
+        copySlide("1000461323.jpg", "Ad · Imagine walking but with music.", 1080, 1080),
       ],
     },
-    metrics: [
-      { label: "Cultural performances", value: "50+", verified: true },
-    ],
   },
 ];
 

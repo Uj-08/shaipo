@@ -95,33 +95,6 @@ export function MediaCarousel({ slides, label }: { slides: CampaignSlide[]; labe
 
   const stageRatio = Math.min(...slides.map((item) => item.width / item.height));
 
-  const frame =
-    slide.type === "image" ? (
-      <button
-        type="button"
-        onClick={() => setPhoto(slide)}
-        className="block w-full min-w-0 max-w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-      >
-        <img
-          src={slide.src}
-          alt={slide.alt}
-          width={slide.width}
-          height={slide.height}
-          className="campaign-photo rounded-sm bg-cosmic ring-1 ring-royal/15"
-          style={{ "--photo-ratio": String(slide.width / slide.height) } as CSSProperties}
-        />
-      </button>
-    ) : (
-      <VideoFeature
-        src={slide.src}
-        poster={slide.poster}
-        title={slide.title}
-        bare
-        width={slide.width}
-        height={slide.height}
-      />
-    );
-
   return (
     <figure>
       <div
@@ -137,13 +110,59 @@ export function MediaCarousel({ slides, label }: { slides: CampaignSlide[]; labe
         </p>
         <div className="campaign-stage">
         <div
-          role="group"
-          aria-roledescription="slide"
-          aria-label={`${index + 1} of ${count}`}
           className="campaign-frame relative"
           style={{ "--stage-ratio": String(stageRatio) } as CSSProperties}
         >
-          {frame}
+          {slides.map((item, i) => {
+            if (item.type !== "image") return null;
+            const active = i === index;
+            return (
+              <div
+                key={item.src}
+                className="campaign-slide"
+                data-active={active ? "true" : "false"}
+                aria-hidden={active ? undefined : true}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${count}`}
+              >
+                <button
+                  type="button"
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => setPhoto(item)}
+                  className="absolute inset-0 grid place-items-center cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    fetchPriority={active ? undefined : "low"}
+                    className="campaign-photo rounded-sm bg-cosmic ring-1 ring-royal/15"
+                    style={{ "--photo-ratio": String(item.width / item.height) } as CSSProperties}
+                  />
+                </button>
+              </div>
+            );
+          })}
+          {slide.type === "video" && (
+            <div
+              className="campaign-slide"
+              data-active="true"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${count}`}
+            >
+              <VideoFeature
+                src={slide.src}
+                poster={slide.poster}
+                title={slide.title}
+                bare
+                width={slide.width}
+                height={slide.height}
+              />
+            </div>
+          )}
           {count > 1 && (
             <>
               <button type="button" className={cn(chevron, "left-3")} aria-label="Previous slide" onClick={() => goTo(index - 1)}>

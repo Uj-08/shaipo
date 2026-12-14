@@ -17,6 +17,9 @@ function caseStudyNav(project: CaseStudy): NavItem[] {
   } else if (entries.length > 0) {
     items.push({ id: "experience", title: "My role and responsibilities" });
   }
+  if ((project.copywriting?.slides.length ?? 0) > 0) {
+    items.push({ id: "copywriting", title: "Copywriting" });
+  }
   const verified = project.metrics?.filter((metric) => metric.verified) ?? [];
   const metricVideos = project.media?.videos?.filter((video) => video.placement === "metrics") ?? [];
   if (metricVideos.length === 0 && verified.length > 0) {

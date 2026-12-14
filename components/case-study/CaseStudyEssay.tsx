@@ -78,20 +78,21 @@ export function CaseStudyEssay({
   const youtube = project.media?.youtube ?? [];
   const audioBesideFilm = portraitFilms.length > 0 && audio.length > 0;
   const paired = metricVideos.length > 0;
+  const stackedMedia = project.slug === "creative-cultural-leadership";
 
   return (
     <div className="flex flex-col gap-8">
       {entries.map((entry) => {
         const carousel = (entry.slides?.length ?? 0) > 0;
-        const hasMedia = carousel || Boolean(entry.image);
+        const hasMedia = carousel || Boolean(entry.image) || Boolean(entry.youtube);
         return (
         <section
           id={carousel ? entry.id : entry === entries[0] ? "experience" : undefined}
           key={entry.id}
           className="scroll-mt-28"
         >
-          <div className="grid items-start gap-6 md:grid-cols-12">
-            <div className={hasMedia ? "md:col-span-7" : "md:col-span-12"}>
+          <div className={stackedMedia ? "flex flex-col gap-6" : "grid items-start gap-6 md:grid-cols-12"}>
+            <div className={hasMedia && !stackedMedia ? "md:col-span-7" : stackedMedia ? undefined : "md:col-span-12"}>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-mauve">{entry.period}</p>
               <h2 className="mt-1 font-display text-3xl text-royal">{entry.org}</h2>
               <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-obsidian/60">{entry.title}</p>
@@ -107,9 +108,15 @@ export function CaseStudyEssay({
               )}
             </div>
             {hasMedia && (
-              <div className="min-w-0 md:col-span-5">
+              <div className={stackedMedia ? "w-full min-w-0 max-w-full" : "min-w-0 md:col-span-5"}>
                 {carousel && entry.slides ? (
                   <MediaCarousel slides={entry.slides} label={entry.org} />
+                ) : entry.youtube ? (
+                  <YoutubeEmbed
+                    id={entry.youtube.id}
+                    title={entry.youtube.title}
+                    label={`${entry.org} video`}
+                  />
                 ) : (
                   <RolePhoto entry={entry} />
                 )}
@@ -119,6 +126,18 @@ export function CaseStudyEssay({
         </section>
         );
       })}
+
+      {project.copywriting && project.copywriting.slides.length > 0 && (
+        <section id="copywriting" className="scroll-mt-28">
+          <h2 className="font-display text-3xl text-royal">Copywriting</h2>
+          <p className="mt-4 max-w-prose text-base leading-relaxed text-obsidian/85">
+            {project.copywriting.intro}
+          </p>
+          <div className="mt-8">
+            <MediaCarousel slides={project.copywriting.slides} label="Copywriting" />
+          </div>
+        </section>
+      )}
 
       {!paired && verified.length > 0 && (
         <section id="results" className="scroll-mt-28">
@@ -196,7 +215,7 @@ export function CaseStudyEssay({
           {!audioBesideFilm &&
             audio.map((clip) => <AudioFeature key={clip.src} src={clip.src} title={clip.title} />)}
           {youtube.map((video) => (
-            <YoutubeEmbed key={video.id} id={video.id} title={video.title} />
+            <YoutubeEmbed key={video.id} id={video.id} title={video.title} label="The House of Turiya video ad" />
           ))}
         </section>
       )}

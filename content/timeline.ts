@@ -221,7 +221,11 @@ export const timeline: TimelineEntry[] = [
     ],
     highlight: "Theatre festival marketing and on-ground promotional campaigns.",
     kind: "work",
-    image: journeyImg("ibtida-marketing"),
+    image: {
+      src: "/images/assets/ibtidakrakowlpjpconsilium/1000467928.jpg",
+      alt: "Ibtida dramatic society members at the Hindu College registration desk.",
+      placeholder: false,
+    },
   },
   {
     id: "hindu-english",
@@ -248,7 +252,7 @@ export const timeline: TimelineEntry[] = [
     ],
     highlight: "Live production — screenplay, set, lighting, and stage.",
     kind: "work",
-    image: journeyImg("ibtida-ad"),
+    youtube: { id: "7MUH2NhaKak", title: "Ibtida video" },
   },
   {
     id: "prakash-jha",
@@ -261,7 +265,11 @@ export const timeline: TimelineEntry[] = [
     ],
     highlight: "Documentary production — research interviews and on-ground coordination.",
     kind: "work",
-    image: journeyImg("prakash-jha"),
+    image: {
+      src: "/images/assets/ibtidakrakowlpjpconsilium/1000467926.jpg",
+      alt: "Film crew with a camera on a tripod on location.",
+      placeholder: false,
+    },
   },
   {
     id: "millennium-school",
@@ -320,6 +328,8 @@ export const beyondHighlights = [
   },
   {
     title: "Film — Budhia Singh: Born to Run",
+    image: "/images/assets/1000467951.jpg",
+    alt: "Budhia Singh: Born to Run film poster with a boy running beside a cyclist on a road.",
     narrative:
       "Contributed to the background score of the acclaimed feature film — collaboration at the intersection of story, sound, and cultural narrative.",
   },

@@ -10,6 +10,8 @@ import { ArrowUpRight } from "lucide-react";
 import { staggerItem } from "@/lib/motion";
 import { SectionFade } from "@/components/motion/SectionFade";
 
+const fullPortrait = new Set(["advertising-campaigns", "creative-cultural-leadership"]);
+
 export function WorkIndexSection() {
   const reduced = useReducedMotion();
 
@@ -48,15 +50,23 @@ export function WorkIndexSection() {
                   </div>
                 </div>
                 <div className="hidden md:col-span-3 md:block">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-surface/5 ring-1 ring-surface/10 transition duration-500 group-hover:scale-[1.03] group-hover:ring-gold/50">
-                    <Image
+                  {fullPortrait.has(p.slug) ? (
+                    <img
                       src={p.cover.src}
                       alt={p.cover.alt}
-                      fill
-                      className="object-cover opacity-85"
-                      sizes="280px"
+                      className="ml-auto block h-auto max-h-80 w-auto max-w-full rounded-sm ring-1 ring-surface/10 transition duration-500 group-hover:scale-[1.03] group-hover:ring-gold/50"
                     />
-                  </div>
+                  ) : (
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-surface/5 ring-1 ring-surface/10 transition duration-500 group-hover:scale-[1.03] group-hover:ring-gold/50">
+                      <Image
+                        src={p.cover.src}
+                        alt={p.cover.alt}
+                        fill
+                        className="object-cover opacity-85"
+                        sizes="280px"
+                      />
+                    </div>
+                  )}
                 </div>
                 <span className="flex items-center justify-end text-gold md:col-span-1">
                   <ArrowUpRight className="h-8 w-8 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />

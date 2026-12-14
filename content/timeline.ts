@@ -192,7 +192,7 @@ export const timeline: TimelineEntry[] = [
     title: "Karan Aujla",
     org: "P-Pop Culture",
     bullets: [],
-    highlight: "Karan Aujla’s P-Pop Culture, at the gate and on the stage.",
+    highlight: "Supervised on-ground event operations, coordinated execution teams and supported seamless audience experiences at a large-scale live music event.",
     kind: "work",
     slides: [
       campaignImg(

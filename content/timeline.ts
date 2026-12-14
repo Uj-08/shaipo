@@ -94,16 +94,16 @@ export const timeline: TimelineEntry[] = [
     kind: "work",
     slides: [
       campaignImg(
-        "/images/assets/campaignsimpactcmoprahladkakkarpurplepowerandkar/1000461297.jpg",
-        "Purple for Power walkathon",
-        1260,
-        947,
-      ),
-      campaignImg(
         "/images/assets/campaignsimpactcmoprahladkakkarpurplepowerandkar/1000461296.jpg",
         "Purple for Power — The Kind Cart",
         1280,
         720,
+      ),
+      campaignImg(
+        "/images/assets/campaignsimpactcmoprahladkakkarpurplepowerandkar/1000461297.jpg",
+        "Purple for Power walkathon",
+        1260,
+        947,
       ),
     ],
   },
@@ -121,9 +121,6 @@ export const timeline: TimelineEntry[] = [
     highlight: "Built the brand identity and marketing roadmap for a local bakery.",
     kind: "work",
     slides: [
-      campaignImg("/images/assets/harvestmoon/1000461311.jpg", "Harvest Moon pitching ideas", 1260, 703),
-      campaignImg("/images/assets/harvestmoon/1000461312.jpg", "Harvest Moon bakery collage", 1600, 1236),
-      campaignImg("/images/assets/harvestmoon/1000461313.jpg", "Harvest Moon marketing visuals", 1600, 1236),
       campaignVideo(
         "/images/assets/harvestmoon/1000461310.mp4",
         "/images/assets/harvestmoon/1000461312.jpg",
@@ -132,22 +129,26 @@ export const timeline: TimelineEntry[] = [
         678,
         848,
       ),
+      campaignImg("/images/assets/harvestmoon/1000461312.jpg", "Harvest Moon bakery collage", 1600, 1236),
+      campaignImg("/images/assets/harvestmoon/1000461313.jpg", "Harvest Moon marketing visuals", 1600, 1236),
+      campaignImg("/images/assets/harvestmoon/1000461311.jpg", "Harvest Moon pitching ideas", 1260, 703),
     ],
   },
   {
     id: "dil-chahta-hai",
     period: "6–11 February",
     title: "Valentine's campaign",
-    org: "Kya Dil Chahta Hai?",
+    org: "Dil Chahta Hai?",
     bullets: [
       "Friendship, appreciation, gratitude, and self-love.",
       "An inclusive space to share those feelings.",
+      "Developed a Valentine's Day campaign rooted in relatable storytelling, emotional connect and audience engagement, bringing a familiar cultural sentiment into a contemporary brand narrative."
     ],
     highlight: "A four-day campaign to feel, express, and connect.",
     kind: "work",
     slides: [
-      campaignImg("/images/assets/dilchahata/1000461289.jpg", "Kya Dil Chahta Hai? poster", 1062, 1600),
       campaignImg("/images/assets/dilchahata/1000461288.jpg", "Kya Dil Chahta Hai? lettering", 900, 1600),
+      campaignImg("/images/assets/dilchahata/1000461289.jpg", "Kya Dil Chahta Hai? poster", 1062, 1600),
       campaignVideo(
         "/images/assets/dilchahata/1000461290.mp4",
         "/images/assets/dilchahata/1000461289.jpg",
@@ -163,8 +164,12 @@ export const timeline: TimelineEntry[] = [
     period: "Festival",
     title: "On the ground",
     org: "Riders Music Festival",
-    bullets: [],
-    highlight: "The festival sign and the box office, on the ground.",
+    bullets: [
+      "Supervised at the box office section, ensuring smooth entry and exit for festival attendees.",
+      "Managed ticket sales and distribution, ensuring compliance with festival policies and regulations.",
+      "Handled customer inquiries and provided assistance to festival goers.",
+    ],
+    highlight: "Oversaw on-ground activities, coordinated operational requirements and facilitated smooth event execution across festival experiences.",
     kind: "work",
     slides: [
       campaignImg(

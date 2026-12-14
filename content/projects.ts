@@ -221,8 +221,8 @@ export const projects: CaseStudy[] = [
     excerpt:
       "Purple for Power, The Harvest Moon bakery, Kya Dil Chahta Hai?, Riders Music Festival, and Karan Aujla’s P-Pop Culture.",
     cover: img(
-      `${assets.purplePower}/1000461297.jpg`,
-      "Purple for Power — Women's Day campaign",
+      "/images/assets/1000461305.jpg",
+      "Shairee Sinha at the Impact CMO 40 Under Forty 2026 wall",
     ),
     narrative: {
       context: [

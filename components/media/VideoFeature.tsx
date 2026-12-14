@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 
 declare module "react" {
   interface VideoHTMLAttributes<T> {
@@ -8,13 +9,14 @@ declare module "react" {
   }
 }
 import Image from "next/image";
-import { Maximize2, Minimize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Maximize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 
 type Props = {
   src?: string;
   poster?: string;
   title: string;
   placeholder?: boolean;
+  orientation?: "portrait" | "landscape";
 };
 
 type Frame = { width: number; height: number };
@@ -38,7 +40,7 @@ function formatTime(seconds: number) {
   return `${minutes}:${secs.toString().padStart(2, "0")}`;
 }
 
-export function VideoFeature({ src, poster, title, placeholder }: Props) {
+export function VideoFeature({ src, poster, title, placeholder, orientation = "landscape" }: Props) {
   if (placeholder || !src) {
     return (
       <figure className="overflow-hidden rounded-sm ring-1 ring-royal/15">
@@ -61,27 +63,98 @@ export function VideoFeature({ src, poster, title, placeholder }: Props) {
     );
   }
 
-  return <SitePlayer src={src} poster={poster} title={title} />;
+  return <SitePlayer src={src} poster={poster} title={title} orientation={orientation} />;
 }
 
-function SitePlayer({ src, poster, title }: { src: string; poster?: string; title: string }) {
-  const frameRef = useRef<HTMLElement>(null);
+function pointerOutside(event: globalThis.PointerEvent, dialog: HTMLDialogElement) {
+  const rect = dialog.getBoundingClientRect();
+  return (
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+  );
+}
+
+function SitePlayer({
+  src,
+  poster,
+  title,
+  orientation,
+}: {
+  src: string;
+  poster?: string;
+  title: string;
+  orientation: "portrait" | "landscape";
+}) {
+  const playButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const inlineStageRef = useRef<HTMLDivElement>(null);
+  const dialogStageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const seekRef = useRef<HTMLInputElement>(null);
   const seekId = useId();
+  const titleId = useId();
+  const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
-  const [fullscreen, setFullscreen] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [frame, setFrame] = useState<Frame>({ width: 16, height: 9 });
-  const [hover, setHover] = useState(false);
+  const timeRef = useRef(0);
+  const [frame, setFrame] = useState<Frame>(
+    orientation === "portrait" ? { width: 720, height: 1280 } : { width: 1280, height: 720 },
+  );
 
   useEffect(() => {
-    const onChange = () => setFullscreen(document.fullscreenElement === frameRef.current);
-    document.addEventListener("fullscreenchange", onChange);
-    return () => document.removeEventListener("fullscreenchange", onChange);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.setAttribute("closedby", "any");
+    if ("closedBy" in HTMLDialogElement.prototype) return;
+
+    let pressedOutside = false;
+    const onDown = (event: globalThis.PointerEvent) => {
+      pressedOutside = pointerOutside(event, dialog);
+    };
+    const onUp = (event: globalThis.PointerEvent) => {
+      if (pressedOutside && pointerOutside(event, dialog)) dialog.close();
+    };
+    dialog.addEventListener("pointerdown", onDown);
+    dialog.addEventListener("pointerup", onUp);
+    return () => {
+      dialog.removeEventListener("pointerdown", onDown);
+      dialog.removeEventListener("pointerup", onUp);
+    };
+  }, []);
+
+  useEffect(() => {
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const media = videoRef.current;
+    if (!dialog || !media) return;
+    if (open) {
+      if (!dialog.open) dialog.showModal();
+      if (timeRef.current > 0 && media.currentTime < 0.2) media.currentTime = timeRef.current;
+      void media.play().catch(() => setPlaying(false));
+    } else if (dialog.open) {
+      media.pause();
+      dialog.close();
+    }
+  }, [open]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const onClose = () => {
+      videoRef.current?.pause();
+      setOpen(false);
+      playButtonRef.current?.focus();
+    };
+    dialog.addEventListener("close", onClose);
+    return () => dialog.removeEventListener("close", onClose);
   }, []);
 
   useEffect(() => {
@@ -100,7 +173,7 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
     seek.style.setProperty("--attr-min", "0");
     seek.style.setProperty("--attr-max", String(max));
     seek.style.setProperty("--control-value", String(value));
-  }, [currentTime, duration]);
+  }, [currentTime, duration, open]);
 
   function toggle() {
     const video = videoRef.current;
@@ -119,17 +192,23 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
     setMuted(video.muted);
   }
 
-  function toggleFullscreen() {
-    const frame = frameRef.current;
-    if (!frame) return;
-    if (document.fullscreenElement === frame) {
-      void document.exitFullscreen();
-    } else {
-      void frame.requestFullscreen();
+  function expand() {
+    setOpen(true);
+  }
+
+  function onPreviewKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === "f" || event.key === "F") {
+      event.preventDefault();
+      expand();
+      return;
+    }
+    if ((event.key === " " || event.key === "Spacebar") && event.target === event.currentTarget) {
+      event.preventDefault();
+      toggle();
     }
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+  function onDialogKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
     const target = event.target as HTMLElement;
     const onSeek = target instanceof HTMLInputElement && target.type === "range";
     const onButton = target.closest("button");
@@ -147,7 +226,6 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
     }
     if (event.key === "f" || event.key === "F") {
       event.preventDefault();
-      toggleFullscreen();
       return;
     }
     if ((event.key === "ArrowRight" || event.key === "ArrowLeft") && !onSeek) {
@@ -159,137 +237,163 @@ function SitePlayer({ src, poster, title }: { src: string; poster?: string; titl
     }
   }
 
-  const showBar = !playing || hover;
   const portrait = frame.height > frame.width;
   const playerStyle = {
     "--player-ratio": String(frame.width / frame.height),
-    ...(portrait && !fullscreen
-      ? {
-          width: "min(100%, calc(min(28rem, 50dvh) * var(--player-ratio)))",
-          marginInline: "auto",
-        }
-      : null),
   } as CSSProperties;
+
+  function rememberTime(video: HTMLVideoElement) {
+    timeRef.current = video.currentTime;
+    setCurrentTime(video.currentTime);
+  }
+
+  const video = (
+    <video
+      ref={videoRef}
+      className={`absolute inset-0 z-0 block h-full w-full ${open ? "bg-obsidian" : ""}`}
+      style={{ objectFit: open ? "contain" : "cover" }}
+      width={frame.width}
+      height={frame.height}
+      preload="metadata"
+      poster={poster}
+      playsInline
+      muted={muted}
+      loading="lazy"
+      onPlay={() => setPlaying(true)}
+      onPause={() => setPlaying(false)}
+      onTimeUpdate={(event) => rememberTime(event.currentTarget)}
+      onLoadedMetadata={(event) => {
+        const nextVideo = event.currentTarget;
+        setDuration(nextVideo.duration);
+        const next = readFrame(nextVideo);
+        if (next) setFrame(next);
+      }}
+    >
+      <source src={src} />
+    </video>
+  );
   const controlBtn =
-    "inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center text-surface hover:text-gold [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11";
+    "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-surface hover:text-gold";
+  const portalTarget = ready ? (open ? dialogStageRef.current : inlineStageRef.current) : null;
 
   return (
-    <figure
-      ref={frameRef}
-      className="player-frame group overflow-hidden rounded-sm bg-cosmic ring-1 ring-royal/15"
-      data-orientation={portrait ? "portrait" : "landscape"}
-      style={playerStyle}
-      tabIndex={0}
-      aria-label={title}
-      onKeyDown={onKeyDown}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-    >
-      <div className="player-stage relative" onClick={toggle}>
-        <video
-          ref={videoRef}
-          className="w-full bg-obsidian object-contain"
-          style={{ aspectRatio: `${frame.width} / ${frame.height}` }}
-          preload="metadata"
-          poster={poster}
-          playsInline
-          loading="lazy"
-          onPlay={() => {
-            setPlaying(true);
-            setStarted(true);
-          }}
-          onPause={() => setPlaying(false)}
-          onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
-          onLoadedMetadata={(event) => {
-            const video = event.currentTarget;
-            setDuration(video.duration);
-            const next = readFrame(video);
-            if (next) setFrame(next);
-          }}
-        >
-          <source src={src} />
-        </video>
-
-        {!started && (
+    <>
+      <figure
+        className="player-frame group overflow-clip rounded-sm bg-cosmic ring-1 ring-royal/15"
+        data-orientation={portrait ? "portrait" : "landscape"}
+        style={playerStyle}
+        tabIndex={0}
+        aria-label={title}
+        onKeyDown={onPreviewKeyDown}
+      >
+        <div ref={inlineStageRef} className="player-stage">
+          {poster ? (
+            <Image
+              src={poster}
+              alt=""
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 32rem"
+            />
+          ) : null}
+          {portalTarget ? null : video}
           <button
+            ref={playButtonRef}
             type="button"
-            className="absolute top-1/2 left-1/2 inline-flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-cosmic shadow-[0_0_24px_rgba(251,236,20,0.45)]"
-            aria-label={`Play ${title}`}
-            onClick={(event) => {
-              event.stopPropagation();
-              toggle();
-            }}
-          >
-            <Play className="size-7" aria-hidden />
-          </button>
-        )}
-
-        <div
-          className={`absolute inset-x-0 bottom-0 flex items-center gap-2 bg-cosmic/90 px-3 py-1 transition-opacity ${
-            showBar
-              ? "opacity-100"
-              : "pointer-events-none opacity-0 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
-          }`}
-          onClick={(event) => event.stopPropagation()}
-        >
-          <button
-            type="button"
-            className={controlBtn}
+            className="absolute inset-0 z-10 cursor-pointer"
             aria-label={playing ? `Pause ${title}` : `Play ${title}`}
             aria-pressed={playing}
             onClick={toggle}
           >
-            {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-          </button>
-          <label htmlFor={seekId} className="sr-only">
-            Seek {title}
-          </label>
-          <input
-            ref={seekRef}
-            id={seekId}
-            className="player-seek"
-            type="range"
-            min={0}
-            max={duration > 0 ? duration : 0}
-            step={0.1}
-            value={duration > 0 ? Math.min(currentTime, duration) : 0}
-            aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
-            onChange={(event) => {
-              const next = Number(event.target.value);
-              const video = videoRef.current;
-              if (video) video.currentTime = next;
-              setCurrentTime(next);
-            }}
-          />
-          <span className="shrink-0 text-xs tabular-nums text-surface/80" aria-hidden>
-            {formatTime(currentTime)} / {formatTime(duration)}
-          </span>
-          <button
-            type="button"
-            className={controlBtn}
-            aria-label={muted ? `Unmute ${title}` : `Mute ${title}`}
-            aria-pressed={muted}
-            onClick={toggleMute}
-          >
-            {muted ? <VolumeX className="size-4" aria-hidden /> : <Volume2 className="size-4" aria-hidden />}
+            <span
+              className={`absolute top-1/2 left-1/2 inline-flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold text-cosmic shadow-[0_0_24px_rgba(251,236,20,0.45)] ${
+                playing ? "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" : ""
+              }`}
+            >
+              {playing ? <Pause className="size-7" aria-hidden /> : <Play className="size-7" aria-hidden />}
+            </span>
           </button>
           <button
             type="button"
-            className={controlBtn}
-            aria-label={fullscreen ? `Exit full screen ${title}` : `Full screen ${title}`}
-            onClick={toggleFullscreen}
+            className="absolute right-3 bottom-3 z-20 inline-flex size-11 items-center justify-center rounded-full bg-cosmic/80 text-gold ring-1 ring-gold/40"
+            aria-label={`Full screen ${title}`}
+            onClick={expand}
           >
-            {fullscreen ? (
-              <Minimize2 className="size-4" aria-hidden />
-            ) : (
-              <Maximize2 className="size-4" aria-hidden />
-            )}
+            <Maximize2 className="size-4" aria-hidden />
           </button>
         </div>
-      </div>
-      <figcaption className="bg-surface px-4 py-2 text-xs uppercase tracking-widest text-mauve">
-        {title}
-      </figcaption>
-    </figure>
+        <figcaption className="bg-surface px-4 py-2 text-xs uppercase tracking-widest text-mauve">
+          {title}
+        </figcaption>
+      </figure>
+      <dialog
+        ref={dialogRef}
+        className="gallery-lightbox"
+        aria-labelledby={titleId}
+        onKeyDown={onDialogKeyDown}
+      >
+        <div className="relative flex h-full min-h-0 flex-col">
+          <form method="dialog" className="absolute top-3 right-3 z-10">
+            <button
+              type="submit"
+              autoFocus
+              className="inline-flex size-11 items-center justify-center rounded-full bg-cosmic/80 text-gold ring-1 ring-gold/40"
+              aria-label={`Close ${title}`}
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+          </form>
+          <div ref={dialogStageRef} className="relative min-h-0 flex-1 bg-obsidian" />
+          <div className="flex items-center gap-2 px-3 py-2">
+            <button
+              type="button"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-cosmic"
+              aria-label={playing ? `Pause ${title}` : `Play ${title}`}
+              aria-pressed={playing}
+              onClick={toggle}
+            >
+              {playing ? <Pause className="size-5" aria-hidden /> : <Play className="size-5" aria-hidden />}
+            </button>
+            <label htmlFor={seekId} className="sr-only">
+              Seek {title}
+            </label>
+            <input
+              ref={seekRef}
+              id={seekId}
+              className="player-seek"
+              type="range"
+              min={0}
+              max={duration > 0 ? duration : 0}
+              step={0.1}
+              value={duration > 0 ? Math.min(currentTime, duration) : 0}
+              aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                const media = videoRef.current;
+                if (media) media.currentTime = next;
+                timeRef.current = next;
+                setCurrentTime(next);
+              }}
+            />
+            <span className="shrink-0 text-xs tabular-nums text-surface/80" aria-hidden>
+              {formatTime(currentTime)} / {formatTime(duration)}
+            </span>
+            <button
+              type="button"
+              className={controlBtn}
+              aria-label={muted ? `Unmute ${title}` : `Mute ${title}`}
+              aria-pressed={muted}
+              onClick={toggleMute}
+            >
+              {muted ? <VolumeX className="size-4" aria-hidden /> : <Volume2 className="size-4" aria-hidden />}
+            </button>
+          </div>
+          <h1 id={titleId} className="px-4 py-3 text-xs font-normal uppercase tracking-widest text-mauve">
+            {title}
+          </h1>
+        </div>
+      </dialog>
+      {portalTarget ? createPortal(video, portalTarget) : null}
+    </>
   );
 }

@@ -98,6 +98,7 @@ export const projects: CaseStudy[] = [
         },
         {
           src: `${assets.kareertrek}/cropped.mov`,
+          poster: `${assets.kareertrek}/cropped-poster.jpg`,
           title: "Film / motion",
         },
       ],
@@ -195,7 +196,10 @@ export const projects: CaseStudy[] = [
       gallery: [
         img(`${assets.turiya}/1000461266.jpg`, "Turiya brand storytelling"),
       ],
-      audio: [{ src: "/images/assets/turiya/adsradio/1000466537.mp3", title: "Radio ad" }],
+      audio: [
+        { src: "/images/assets/turiya/adsradio/1000466537.mp3", title: "Mystical Forecast" },
+        { src: "/images/assets/turiya/adsradio/1000466544.mp3", title: "Message from the Universe" },
+      ],
       youtube: [{ id: "xJ7Cbiiiqu4", title: "Video ad" }],
     },
   },

@@ -91,8 +91,20 @@ dialog.gallery-lightbox::backdrop {
   background: color-mix(in srgb, var(--color-obsidian) 78%, transparent);
 }
 
+.player-stage {
+  position: relative;
+  aspect-ratio: var(--player-ratio);
+  width: 100%;
+  background: var(--color-obsidian);
+}
+
+.player-frame[data-orientation="landscape"] {
+  width: min(100%, calc(min(18rem, 40dvh) * var(--player-ratio)));
+}
+
 .player-frame[data-orientation="portrait"] {
-  width: min(100%, calc(min(28rem, 50dvh) * var(--player-ratio)));
+  width: calc(min(40rem, 72dvh) * var(--player-ratio));
+  max-width: 100%;
   margin-inline: auto;
 }
 
@@ -188,4 +200,20 @@ dialog.gallery-lightbox::backdrop {
   border: 0;
   border-radius: var(--slider-thumb-radius);
   background: var(--slider-thumb-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .radio-bar[data-playing="true"] {
+    transform-origin: bottom;
+    animation: radio-pulse 0.9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes radio-pulse {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }

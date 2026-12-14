@@ -6,7 +6,10 @@ import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 type Props = {
   src: string;
   title: string;
+  tall?: boolean;
 };
+
+const BARS = [12, 28, 18, 40, 16, 34, 22, 44, 14, 30, 10, 36, 24, 42, 18, 32, 20, 38, 16, 28];
 
 function formatTime(seconds: number) {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
@@ -20,7 +23,7 @@ function formatTime(seconds: number) {
   return `${minutes}:${secs.toString().padStart(2, "0")}`;
 }
 
-export function AudioFeature({ src, title }: Props) {
+export function AudioFeature({ src, title, tall = false }: Props) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const seekRef = useRef<HTMLInputElement>(null);
   const seekId = useId();
@@ -87,20 +90,32 @@ export function AudioFeature({ src, title }: Props) {
   }
 
   const controlBtn =
-    "inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center text-surface hover:text-gold [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11";
+    "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-surface hover:text-gold";
 
   return (
     <figure
-      className="overflow-hidden rounded-sm bg-cosmic ring-1 ring-royal/15"
+      className={`flex flex-col overflow-hidden rounded-sm bg-cosmic ring-1 ring-royal/15 ${
+        tall ? "md:min-h-0 md:flex-1" : ""
+      }`}
       tabIndex={0}
       aria-label={title}
       onKeyDown={onKeyDown}
     >
-      <div className="px-4 pt-4">
+      <div className="px-5 pt-5">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color-mix(in_srgb,white_65%,var(--color-mauve))]">
           Radio advertisement
         </p>
         <h3 className="mt-1 font-display text-2xl text-surface">{title}</h3>
+      </div>
+      <div className="flex min-h-24 flex-1 items-end justify-center gap-1 px-5 py-6" aria-hidden>
+        {BARS.map((height, index) => (
+          <span
+            key={index}
+            className="radio-bar w-1.5 rounded-full bg-[color-mix(in_srgb,white_70%,var(--color-mauve))]"
+            data-playing={playing ? "true" : "false"}
+            style={{ height, animationDelay: `${(index % 7) * 80}ms` }}
+          />
+        ))}
       </div>
       <div className="flex items-center gap-2 px-3 py-3">
         <audio
@@ -117,12 +132,12 @@ export function AudioFeature({ src, title }: Props) {
         </audio>
         <button
           type="button"
-          className={controlBtn}
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-gold text-cosmic"
           aria-label={playing ? `Pause ${title}` : `Play ${title}`}
           aria-pressed={playing}
           onClick={toggle}
         >
-          {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+          {playing ? <Pause className="size-5" aria-hidden /> : <Play className="size-5" aria-hidden />}
         </button>
         <label htmlFor={seekId} className="sr-only">
           Seek {title}

@@ -29,8 +29,10 @@ function RolePhoto({ entry }: { entry: TimelineEntry }) {
 
 function Films({
   films,
+  orientation = "landscape",
 }: {
   films: { src: string; poster?: string; title: string; placeholder?: boolean }[];
+  orientation?: "portrait" | "landscape";
 }) {
   return (
     <div className="flex flex-col gap-8">
@@ -41,6 +43,7 @@ function Films({
           poster={film.poster}
           title={film.title}
           placeholder={film.placeholder}
+          orientation={orientation}
         />
       ))}
     </div>
@@ -144,18 +147,18 @@ export function CaseStudyEssay({
       {portraitFilms.length > 0 && (
         <section id={wideFilms.length === 0 ? "film" : undefined} className="scroll-mt-28">
           {audioBesideFilm ? (
-            <div className="grid items-start gap-8 md:grid-cols-12">
-              <div className="md:col-span-5">
-                <Films films={portraitFilms} />
+            <div className="flex flex-col gap-8 md:flex-row md:items-stretch">
+              <div className="shrink-0">
+                <Films films={portraitFilms} orientation="portrait" />
               </div>
-              <div className="flex flex-col gap-8 md:col-span-7" id={youtube.length === 0 ? "radio-ad" : undefined}>
+              <div className="flex min-w-0 flex-1 flex-col gap-8" id={youtube.length === 0 ? "radio-ad" : undefined}>
                 {audio.map((clip) => (
-                  <AudioFeature key={clip.src} src={clip.src} title={clip.title} />
+                  <AudioFeature key={clip.src} src={clip.src} title={clip.title} tall />
                 ))}
               </div>
             </div>
           ) : (
-            <Films films={portraitFilms} />
+            <Films films={portraitFilms} orientation="portrait" />
           )}
         </section>
       )}

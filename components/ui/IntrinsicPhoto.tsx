@@ -7,5 +7,5 @@ export function IntrinsicPhoto({
   alt: string;
   className?: string;
 }) {
-  return <img src={src} alt={alt} className={className || "block h-auto w-full"} />;
+  return <img src={src} alt={alt} decoding="async" className={className || "block h-auto w-full"} />;
 }

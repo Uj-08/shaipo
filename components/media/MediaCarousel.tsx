@@ -24,9 +24,21 @@ export function MediaCarousel({ slides, label }: { slides: CampaignSlide[]; labe
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const count = slides.length;
+  const frameRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState("");
   const [photo, setPhoto] = useState<Extract<CampaignSlide, { type: "image" }> | null>(null);
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
+
+  const remember = useCallback((src: string) => {
+    if (!src) return;
+    setLoaded((current) => {
+      if (current.has(src)) return current;
+      const next = new Set(current);
+      next.add(src);
+      return next;
+    });
+  }, []);
 
   const goTo = useCallback(
     (target: number) => {
@@ -78,6 +90,14 @@ export function MediaCarousel({ slides, label }: { slides: CampaignSlide[]; labe
     return () => dialog.removeEventListener("close", onClose);
   }, []);
 
+  useEffect(() => {
+    const root = frameRef.current;
+    if (!root) return;
+    for (const img of root.querySelectorAll<HTMLImageElement>("img[data-slide]")) {
+      if (img.complete && img.naturalWidth > 0 && img.dataset.slide) remember(img.dataset.slide);
+    }
+  });
+
   function onRegionKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const target = event.target as HTMLElement;
     if (target.closest("button, video, input")) return;
@@ -94,6 +114,7 @@ export function MediaCarousel({ slides, label }: { slides: CampaignSlide[]; labe
   if (!slide) return null;
 
   const stageRatio = Math.min(...slides.map((item) => item.width / item.height));
+  const neighbor = (index + 1) % count;
 
   return (
     <figure>
@@ -110,12 +131,14 @@ export function MediaCarousel({ slides, label }: { slides: CampaignSlide[]; labe
         </p>
         <div className="campaign-stage">
         <div
+          ref={frameRef}
           className="campaign-frame relative"
           style={{ "--stage-ratio": String(stageRatio) } as CSSProperties}
         >
           {slides.map((item, i) => {
             if (item.type !== "image") return null;
             const active = i === index;
+            if (!active && i !== neighbor && !loaded.has(item.src)) return null;
             return (
               <div
                 key={item.src}
@@ -137,7 +160,11 @@ export function MediaCarousel({ slides, label }: { slides: CampaignSlide[]; labe
                     alt={item.alt}
                     width={item.width}
                     height={item.height}
-                    fetchPriority={active ? undefined : "low"}
+                    data-slide={item.src}
+                    fetchPriority={active ? "high" : "low"}
+                    onLoad={(event) => {
+                      if (event.currentTarget.naturalWidth > 0) remember(item.src);
+                    }}
                     className="campaign-photo rounded-sm bg-cosmic ring-1 ring-royal/15"
                     style={{ "--photo-ratio": String(item.width / item.height) } as CSSProperties}
                   />
@@ -145,6 +172,9 @@ export function MediaCarousel({ slides, label }: { slides: CampaignSlide[]; labe
               </div>
             );
           })}
+          {slide.type === "image" && !loaded.has(slide.src) && (
+            <div className="media-skeleton pointer-events-none absolute inset-0 z-20" aria-hidden />
+          )}
           {slide.type === "video" && (
             <div
               className="campaign-slide"

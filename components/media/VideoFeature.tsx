@@ -125,6 +125,7 @@ function SitePlayer({
   const titleId = useId();
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const [posterReady, setPosterReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -321,6 +322,9 @@ function SitePlayer({
         onKeyDown={onPreviewKeyDown}
       >
         <div ref={inlineStageRef} className="player-stage">
+          {poster && !posterReady && (
+            <div className="media-skeleton pointer-events-none absolute inset-0 z-[1]" aria-hidden />
+          )}
           {poster && bare ? (
             <img
               src={poster}
@@ -329,6 +333,9 @@ function SitePlayer({
               height={frame.height}
               className="campaign-photo object-contain"
               style={{ "--photo-ratio": String(frame.width / frame.height) } as CSSProperties}
+              onLoad={(event) => {
+                if (event.currentTarget.naturalWidth > 0) setPosterReady(true);
+              }}
             />
           ) : poster ? (
             <Image
@@ -337,6 +344,9 @@ function SitePlayer({
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 32rem"
+              onLoad={(event) => {
+                if (event.currentTarget.naturalWidth > 0) setPosterReady(true);
+              }}
             />
           ) : null}
           {portalTarget ? null : video}
